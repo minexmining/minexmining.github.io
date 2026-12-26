@@ -165,7 +165,9 @@
     <button id="claim" disabled>Check &amp; claim</button>
     <div class="muted" id="taskmsg"></div>
     <div class="card">
-      <div class="goal"><span>Add your X account</span><b>+300 PTS</b></div>
+      <div class="goal"><span>Follow us and add your X</span><b>+1300 PTS</b></div>
+      <div class="muted" style="margin-top:8px;text-align:left">+1000 for following, +300 for your username</div>
+      <button id="xfollow" class="ghost" style="margin-top:12px">Follow @MineXApp</button>
       <input id="xname" placeholder="@username" maxlength="16" autocapitalize="off" autocorrect="off">
       <button id="xbtn" disabled>Save</button>
       <div class="muted" id="xmsg"></div>
@@ -386,8 +388,11 @@ $("spin").onclick = async () => {
   call("me");
 };
 
+let followed = false;
+$("xfollow").onclick = () => { followed = true; $("xmsg").textContent = ""; tg.openLink("https://x.com/MineXApp"); };
 $("xbtn").onclick = () => {
   if (!$("xname").value.trim()) return;
+  if (!followed) { $("xmsg").textContent = "Tap Follow @MineXApp first"; return; }
   $("xbtn").disabled = true;
   call("x", { handle: $("xname").value });
 };
