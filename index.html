@@ -109,6 +109,21 @@
   .friend span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .friend small{font-size:11px;color:var(--muted)}
   .friend small.on{color:var(--mint)}
+  /* official brand marks (Simple Icons) */
+  .bi{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.22em;margin-right:7px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+  .bi.tg{--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/telegram.svg)}
+  .bi.xx{--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/x.svg)}
+  .bi.ton{--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/ton.svg)}
+  .chip .bi{margin:0 4px 0 2px;background:#0098ea}
+  .item .bi{color:#26a5e4}
+  .ic.brand-tg,.ic.brand-ton{border-color:var(--line);background:radial-gradient(circle,#fff 0 13px,transparent 14px)}
+  .ic.brand-xx{background:#000;border-color:#3a3f4a;color:#fff}
+  .ic .bi{margin:0;width:22px;height:22px}
+  .ic.brand-tg .bi,.ic.brand-ton .bi{width:32px;height:32px}
+  .ic .bi.tg{background:#26a5e4}
+  .ic .bi.ton{background:#0098ea}
+  .task.done .ic.brand-xx{background:#000;border-color:var(--mint);color:#fff}
+  .task.done .ic.brand-tg,.task.done .ic.brand-ton{border-color:var(--mint);background:radial-gradient(circle,#fff 0 13px,transparent 14px)}
 </style>
 </head>
 <body>
@@ -126,7 +141,7 @@
     <div class="muted">Estimated from your account ID</div>
     <div class="card">
       <div class="item"><span>Account age</span><b id="r-age"></b></div>
-      <div class="item"><span>Telegram Premium</span><b id="r-premium"></b></div>
+      <div class="item"><span><i class="bi tg"></i>Telegram Premium</span><b id="r-premium"></b></div>
       <div class="item"><span>Total</span><b id="r-total"></b></div>
     </div>
     <button id="enter">Continue</button>
@@ -135,7 +150,7 @@
 </div>
 
 <main>
-  <header><div class="brand">MINE<b>X</b></div><div class="chip">MNX · TON</div></header>
+  <header><div class="brand">MINE<b>X</b></div><div class="chip">MNX · <i class="bi ton"></i>TON</div></header>
 
   <section id="mine" class="active">
     <div class="label">Your points</div>
@@ -174,8 +189,8 @@
     </div>
 
     <div class="card">
-      <div class="item"><span>On Telegram since</span><b id="p-age">—</b></div>
-      <div class="item"><span>Telegram Premium</span><b id="p-premium">—</b></div>
+      <div class="item"><span><i class="bi tg"></i>On Telegram since</span><b id="p-age">—</b></div>
+      <div class="item"><span><i class="bi tg"></i>Telegram Premium</span><b id="p-premium">—</b></div>
     </div>
     <div class="muted">Points will convert to MNX at token launch</div>
   </section>
@@ -188,20 +203,20 @@
     </div>
 
     <div class="card task" id="t-channel">
-      <div class="head"><i class="ic"><svg viewBox="0 0 24 24"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/></svg></i><div><strong>Join our channel</strong><span class="muted">News and updates</span></div><b class="reward">+150</b></div>
-      <div class="row"><button id="join" class="ghost" disabled>Open channel</button><button id="claim" disabled>Check &amp; claim</button></div>
+      <div class="head"><i class="ic brand-tg"><i class="bi tg"></i></i><div><strong>Join our channel</strong><span class="muted">News and updates</span></div><b class="reward">+150</b></div>
+      <div class="row"><button id="join" class="ghost" disabled><i class="bi tg"></i>Open channel</button><button id="claim" disabled>Check &amp; claim</button></div>
       <div class="muted" id="taskmsg"></div>
     </div>
 
     <div class="card task" id="t-x">
-      <div class="head"><i class="ic"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></svg></i><div><strong>MineX on X</strong><span class="muted">1000 follow + 300 username</span></div><b class="reward">+1300</b></div>
-      <div class="row"><button id="xfollow" class="ghost">Follow @MineXApp</button></div>
+      <div class="head"><i class="ic brand-xx"><i class="bi xx"></i></i><div><strong>MineX on X</strong><span class="muted">1000 follow + 300 username</span></div><b class="reward">+1300</b></div>
+      <div class="row"><button id="xfollow" class="ghost"><i class="bi xx"></i>Follow @MineXApp</button></div>
       <div class="row"><input id="xname" placeholder="Your @username" maxlength="16" autocapitalize="off" autocorrect="off"><button id="xbtn" disabled>Save</button></div>
       <div class="muted" id="xmsg"></div>
     </div>
 
     <div class="card task" id="t-wallet">
-      <div class="head"><i class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M6 6l10-3v3M16 13h2"/></svg></i><div><strong>Connect TON wallet</strong><span class="muted">One time, ready for launch</span></div><b class="reward">+5000</b></div>
+      <div class="head"><i class="ic brand-ton"><i class="bi ton"></i></i><div><strong>Connect TON wallet</strong><span class="muted">One time, ready for launch</span></div><b class="reward">+5000</b></div>
       <div class="row"><button class="ghost" data-go="wallet">Open wallet</button></div>
     </div>
 
@@ -237,7 +252,7 @@
       <div class="big"><span class="balance">—</span> <small>PTS</small></div>
     </div>
     <div class="card muted">Connect your wallet and get <b style="color:var(--mint)">+5,000 points</b> once. Withdrawals are not open yet.</div>
-    <button id="connect">Connect TON Wallet</button>
+    <button id="connect"><i class="bi ton"></i>Connect TON Wallet</button>
     <div class="muted" id="walletmsg"></div>
   </section>
 </main>
@@ -316,7 +331,7 @@ async function call(action, extra = {}) {
     renderFriends(s.friend_list || []);
     $("walletmsg").textContent = s.wallet_error ||
       (s.wallet ? "Connected ✓ " + s.wallet.slice(0, 8) + "…" + s.wallet.slice(-6) : "Not connected");
-    $("connect").textContent = s.wallet ? "Change wallet" : "Connect TON Wallet";
+    $("connect").lastChild.textContent = s.wallet ? "Change wallet" : "Connect TON Wallet";
     rate = s.rate;
     $("rate").textContent = rate;
     $("cap").textContent = rate * 6;
