@@ -264,6 +264,9 @@ async function call(action, extra = {}) {
     $("xname").disabled = !!s.x_username;
     if (s.x_username) { $("xname").value = "@" + s.x_username; $("xbtn").textContent = "Saved"; }
     $("xmsg").textContent = s.x_error || "";
+    $("walletmsg").textContent = s.wallet_error ||
+      (s.wallet ? "Connected ✓ " + s.wallet.slice(0, 8) + "…" + s.wallet.slice(-6) : "Not connected");
+    $("connect").textContent = s.wallet ? "Change wallet" : "Connect TON Wallet";
     rate = s.rate;
     $("rate").textContent = rate;
     $("cap").textContent = rate * 6;
