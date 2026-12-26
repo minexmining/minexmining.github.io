@@ -63,6 +63,7 @@
   .steps li+li{border-top:1px solid var(--line)}
   .steps li:before{content:counter(n);flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;
         color:var(--gold);border:1px solid var(--line);font-size:12px;font-weight:700}
+  input{width:100%;padding:15px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#f4f1e8;font:600 16px system-ui,sans-serif;text-align:center}
 </style>
 </head>
 <body>
@@ -141,7 +142,9 @@
     </ul>
     <button id="connect">Connect TON Wallet</button>
     <div class="muted" id="walletmsg"></div>
-    <button disabled>Withdraw (soon)</button>
+    <input id="amount" type="number" inputmode="numeric" min="12000" step="1" placeholder="Amount (min 12000)">
+    <button id="withdraw" disabled>Withdraw (soon)</button>
+    <div class="muted" id="payoutmsg"></div>
   </section>
 </main>
 
@@ -204,6 +207,11 @@ async function call(action, extra = {}) {
     $("percent").textContent = goal.toFixed(1) + "%";
     $("state").textContent = startedAt ? "Mining live" : "Not mining";
     loaded = true;
+    const open = s.payout && ["pending", "approved"].includes(s.payout.status);
+    $("withdraw").disabled = !s.withdraw_open || !s.wallet || open || s.balance < 12000;
+    $("withdraw").textContent = s.withdraw_open ? "Withdraw" : "Withdraw (soon)";
+    $("payoutmsg").textContent = s.payout_error ||
+      (s.payout ? "Last request: " + s.payout.amount + " MNX, " + s.payout.status : "");
     $("connect").textContent = s.wallet ? "Change wallet" : "Connect TON Wallet";
     $("walletmsg").textContent = s.wallet_error ||
       (s.wallet ? "Verified ✓ " + s.wallet.slice(0, 8) + "…" + s.wallet.slice(-6) : "");
@@ -291,6 +299,12 @@ $("connect").onclick = async () => {
   } finally {
     $("connect").disabled = false;
   }
+};
+
+$("withdraw").onclick = () => {
+  const amount = Number($("amount").value);
+  $("withdraw").disabled = true;
+  call("withdraw", { amount });
 };
 
 call("me");
