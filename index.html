@@ -85,6 +85,30 @@
   .days .done{background:rgba(70,199,168,.14);border-color:rgba(70,199,168,.55)}
   .days .done b{color:var(--mint)}
   #start:not(:disabled),#claim:not(:disabled),#enter:not(:disabled){background:linear-gradient(135deg,#1f8d77,#52d3b3 50%,#23907a);border-color:var(--mint);color:#041b17}
+  .progress .bar{height:4px;border-radius:4px;background:var(--line);margin-top:12px;overflow:hidden}
+  .progress .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b8923f,var(--mint));transition:width .5s}
+  .task{text-align:left}
+  .task .head{display:flex;align-items:center;gap:12px}
+  .task .head>div{flex:1}
+  .task strong{display:block;font-size:15px;font-weight:600}
+  .task .head span{display:block;font-size:12px}
+  .ic{flex:none;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(184,146,63,.55);background:rgba(184,146,63,.12);color:var(--gold2)}
+  .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .reward{font-size:13px;color:var(--mint);border:1px solid rgba(70,199,168,.45);border-radius:20px;padding:5px 10px}
+  .task .row{display:flex;gap:8px;margin-top:12px}
+  .task .row button{flex:1;padding:12px}
+  .task input{flex:2;margin:0;min-width:0}
+  .task .row input+button{flex:1}
+  .task .muted:empty{display:none}
+  .task.done{border-color:rgba(70,199,168,.55)}
+  .task.done .ic{border-color:var(--mint);color:var(--mint);background:rgba(70,199,168,.14)}
+  .task.done .reward{background:var(--mint);color:#041b17}
+  .friend{display:flex;align-items:center;gap:12px;padding:11px 0;text-align:left;font-size:14px}
+  .friend+.friend{border-top:1px solid var(--line)}
+  .friend i{flex:none;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:600;border:1px solid rgba(184,146,63,.55);color:var(--gold2)}
+  .friend span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .friend small{font-size:11px;color:var(--muted)}
+  .friend small.on{color:var(--mint)}
 </style>
 </head>
 <body>
@@ -157,20 +181,33 @@
   </section>
 
   <section id="tasks">
-    <h2>Tasks</h2>
-    <div class="card">
-      <div class="goal"><span>Join our channel</span><b>+150 PTS</b></div>
+    <h2>Earn more</h2>
+    <div class="card progress">
+      <div class="goal"><span class="label">Tasks completed</span><b id="tcount">0 / 4</b></div>
+      <div class="bar"><i id="tbar"></i></div>
     </div>
-    <button id="join" class="ghost" disabled>Open channel</button>
-    <button id="claim" disabled>Check &amp; claim</button>
-    <div class="muted" id="taskmsg"></div>
-    <div class="card">
-      <div class="goal"><span>Follow us and add your X</span><b>+1300 PTS</b></div>
-      <div class="muted" style="margin-top:8px;text-align:left">+1000 for following, +300 for your username</div>
-      <button id="xfollow" class="ghost" style="margin-top:12px">Follow @MineXApp</button>
-      <input id="xname" placeholder="@username" maxlength="16" autocapitalize="off" autocorrect="off">
-      <button id="xbtn" disabled>Save</button>
+
+    <div class="card task" id="t-channel">
+      <div class="head"><i class="ic"><svg viewBox="0 0 24 24"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/></svg></i><div><strong>Join our channel</strong><span class="muted">News and updates</span></div><b class="reward">+150</b></div>
+      <div class="row"><button id="join" class="ghost" disabled>Open channel</button><button id="claim" disabled>Check &amp; claim</button></div>
+      <div class="muted" id="taskmsg"></div>
+    </div>
+
+    <div class="card task" id="t-x">
+      <div class="head"><i class="ic"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></svg></i><div><strong>MineX on X</strong><span class="muted">1000 follow + 300 username</span></div><b class="reward">+1300</b></div>
+      <div class="row"><button id="xfollow" class="ghost">Follow @MineXApp</button></div>
+      <div class="row"><input id="xname" placeholder="Your @username" maxlength="16" autocapitalize="off" autocorrect="off"><button id="xbtn" disabled>Save</button></div>
       <div class="muted" id="xmsg"></div>
+    </div>
+
+    <div class="card task" id="t-wallet">
+      <div class="head"><i class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M6 6l10-3v3M16 13h2"/></svg></i><div><strong>Connect TON wallet</strong><span class="muted">One time, ready for launch</span></div><b class="reward">+5000</b></div>
+      <div class="row"><button class="ghost" data-go="wallet">Open wallet</button></div>
+    </div>
+
+    <div class="card task" id="t-invite">
+      <div class="head"><i class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 2.5-6 6-6s6 2 6 6M18 8v6M15 11h6"/></svg></i><div><strong>Invite your first friend</strong><span class="muted">Faster mining + 5% of claims</span></div><b class="reward">+5/h</b></div>
+      <div class="row"><button class="ghost" data-go="friends">Invite now</button></div>
     </div>
   </section>
 
@@ -180,6 +217,10 @@
     <div class="card"><div class="label">Invited friends</div><div class="big" id="count">0</div></div>
     <button id="invite">Invite a friend</button>
     <button id="copy" class="ghost">Copy my link</button>
+    <div class="card">
+      <div class="label" style="text-align:left">Your friends</div>
+      <div id="flist"><div class="muted">No friends yet</div></div>
+    </div>
     <ul class="card steps">
       <li>Share your personal link</li>
       <li>Your friend opens the bot with it</li>
@@ -228,6 +269,7 @@ let loaded = false;
 let busy = false;
 let channel = "";
 
+document.querySelectorAll("[data-go]").forEach((b) => b.onclick = () => document.querySelector('nav [data-tab="' + b.dataset.go + '"]').click());
 document.querySelectorAll("nav button").forEach((b) => b.onclick = () => {
   document.querySelectorAll("nav button, section").forEach((e) => e.classList.remove("active"));
   b.classList.add("active");
@@ -266,6 +308,12 @@ async function call(action, extra = {}) {
     $("xname").disabled = !!s.x_username;
     if (s.x_username) { $("xname").value = "@" + s.x_username; $("xbtn").textContent = "Saved"; }
     $("xmsg").textContent = s.x_error || "";
+    const done = { channel: s.task_done, x: !!s.x_username, wallet: !!s.wallet, invite: s.friends > 0 };
+    for (const [k, v] of Object.entries(done)) $("t-" + k).classList.toggle("done", !!v);
+    const n = Object.values(done).filter(Boolean).length;
+    $("tcount").textContent = n + " / 4";
+    $("tbar").style.width = n * 25 + "%";
+    renderFriends(s.friend_list || []);
     $("walletmsg").textContent = s.wallet_error ||
       (s.wallet ? "Connected ✓ " + s.wallet.slice(0, 8) + "…" + s.wallet.slice(-6) : "Not connected");
     $("connect").textContent = s.wallet ? "Change wallet" : "Connect TON Wallet";
@@ -294,6 +342,24 @@ async function call(action, extra = {}) {
     busy = false;
     if (loaded) tick();
   }
+}
+
+// Names come from other users: always set as text, never as HTML
+function renderFriends(list) {
+  const rows = list.map((f) => {
+    const row = document.createElement("div");
+    row.className = "friend";
+    const avatar = document.createElement("i");
+    avatar.textContent = Array.from(f.name)[0].toUpperCase();
+    const name = document.createElement("span");
+    name.textContent = f.name;
+    const status = document.createElement("small");
+    status.textContent = f.mining ? "Mining" : "Not started";
+    if (f.mining) status.className = "on";
+    row.append(avatar, name, status);
+    return row;
+  });
+  if (rows.length) $("flist").replaceChildren(...rows);
 }
 
 $("start").onclick = () => {
