@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>MineX</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{--gold:#e7c675;--gold2:#b8903f;--line:rgba(231,198,117,.16);--muted:#8e96a8}
+  body{margin:0;min-height:100vh;color:#f4f1e8;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;
+       background:radial-gradient(ellipse at 50% -10%,#1d2748 0,transparent 55%),#080a12;background-attachment:fixed}
+  main{padding:16px 18px 108px;max-width:420px;margin:0 auto}
+  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .brand{font-size:20px;font-weight:800;letter-spacing:3px}
+  .brand b{color:var(--gold)}
+  .chip{font-size:11px;letter-spacing:1.5px;color:var(--gold);border:1px solid var(--line);border-radius:20px;padding:6px 12px}
+  section{display:none;flex-direction:column;align-items:center;gap:11px}
+  section.active{display:flex;animation:in .25s ease}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}}
+  h2{margin:0;font-weight:600;letter-spacing:.5px}
+  .muted{color:var(--muted);font-size:13px;line-height:1.6}
+  .label{color:var(--muted);font-size:11px;letter-spacing:2.5px;text-transform:uppercase}
+  .big{font-size:40px;font-weight:700;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+  .big small{font-size:15px;color:var(--gold);letter-spacing:1px}
+  .card{width:100%;background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:18px;padding:16px}
+  .row{display:flex;gap:12px;width:100%}
+  .row .card b{display:block;letter-spacing:0;text-transform:none;font-size:19px;margin-top:6px;color:#f4f1e8;font-variant-numeric:tabular-nums}
+  #ring{--p:0;width:212px;height:212px;margin:2px 0;border-radius:50%;padding:5px;
+        background:conic-gradient(var(--gold) calc(var(--p)*1%),rgba(255,255,255,.07) 0);box-shadow:0 0 60px rgba(231,198,117,.14)}
+  #ring>div{width:100%;height:100%;border-radius:50%;background:#0b0e19;display:flex;align-items:center;justify-content:center}
+  #coin{width:164px;height:164px;transition:filter .3s}
+  .on #coin{animation:float 3.2s ease-in-out infinite;filter:drop-shadow(0 8px 22px rgba(231,198,117,.45))}
+  @keyframes float{50%{transform:translateY(-6px)}}
+  button{width:100%;padding:16px;border:0;border-radius:16px;font:600 16px system-ui,sans-serif;letter-spacing:.4px;color:#17120a;
+         background:linear-gradient(135deg,#f3da96,var(--gold2));box-shadow:0 8px 24px rgba(184,144,63,.25)}
+  button:active{transform:scale(.98)}
+  button:disabled{background:rgba(255,255,255,.04);color:var(--muted);border:1px solid var(--line);box-shadow:none}
+  button.ghost{background:transparent;color:var(--gold);border:1px solid var(--line);box-shadow:none}
+  .bar{height:6px;background:rgba(255,255,255,.07);border-radius:6px;overflow:hidden;margin:12px 0}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold2),#f3da96)}
+  nav{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:392px;margin:0 auto;display:flex;gap:4px;
+      background:rgba(17,21,36,.92);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:6px}
+  nav button{background:none;box-shadow:none;color:var(--muted);font-size:12px;padding:9px 0}
+  nav button.active{background:rgba(231,198,117,.12);color:var(--gold)}
+  nav svg{display:block;margin:0 auto 4px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  #stars{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+    background-image:radial-gradient(1px 1px at 12% 18%,#f3da96,transparent),radial-gradient(1px 1px at 82% 12%,#fff,transparent),
+    radial-gradient(1.5px 1.5px at 70% 46%,#f3da96,transparent),radial-gradient(1px 1px at 22% 62%,#fff,transparent),
+    radial-gradient(1px 1px at 90% 74%,#f3da96,transparent),radial-gradient(1px 1px at 42% 88%,#fff,transparent);animation:tw 4s ease-in-out infinite}
+  @keyframes tw{50%{opacity:.15}}
+  .status{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:6px 14px}
+  .status i{width:7px;height:7px;border-radius:50%;background:#6b7280}
+  .on .status i{background:#4ade80;box-shadow:0 0 10px #4ade80}
+  .goal{display:flex;justify-content:space-between}
+  .goal b{color:var(--gold);font-size:12px}
+  .hero{width:92px;height:92px;border-radius:28px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);
+        background:linear-gradient(160deg,rgba(231,198,117,.22),rgba(231,198,117,.03));box-shadow:0 0 40px rgba(231,198,117,.14)}
+  .hero svg{width:44px;height:44px;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .steps{text-align:left;list-style:none;margin:0;padding:6px 16px;counter-reset:n}
+  .steps li{display:flex;gap:12px;align-items:center;padding:11px 0;font-size:14px;counter-increment:n}
+  .steps li+li{border-top:1px solid var(--line)}
+  .steps li:before{content:counter(n);flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+        color:var(--gold);border:1px solid var(--line);font-size:12px;font-weight:700}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<main>
+  <header><div class="brand">MINE<b>X</b></div><div class="chip">MNX · TON</div></header>
+
+  <section id="mine" class="active">
+    <div class="status"><i></i><span id="state">Not mining</span></div>
+    <div class="label">Your balance</div>
+    <div class="big"><span class="balance">—</span> <small>MNX</small></div>
+    <div id="ring"><div>
+      <svg id="coin" viewBox="0 0 200 200" aria-label="MineX coin">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe9b0"/><stop offset=".5" stop-color="#d4ad55"/><stop offset="1" stop-color="#8a6524"/></linearGradient></defs>
+        <circle cx="100" cy="100" r="96" fill="url(#g)"/>
+        <circle cx="100" cy="100" r="89" fill="none" stroke="#7a581d" stroke-width="6" stroke-dasharray="2 5"/>
+        <circle cx="100" cy="100" r="80" fill="#141a2e" stroke="#f3da96" stroke-width="2"/>
+        <path d="M62 118V62l38 36 38-36v56" fill="none" stroke="url(#g)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="100" y="153" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" font-weight="700" letter-spacing="5" fill="#f3da96">MNX</text>
+      </svg>
+    </div></div>
+    <div class="row">
+      <div class="card label">Mined<b id="today">0.0000</b></div>
+      <div class="card label">Daily rate<b>410 MNX</b></div>
+    </div>
+    <div class="card">
+      <div class="goal"><span class="label">Withdrawal goal</span><b id="percent">0%</b></div>
+      <div class="bar"><i id="goalbar"></i></div>
+      <div class="muted">Next claim in <span id="next">--:--:--</span></div>
+      <div class="bar"><i id="cycle"></i></div>
+      <div class="goal label"><span>24h</span><span>0h</span></div>
+    </div>
+    <button id="start" disabled>Loading…</button>
+    <div class="muted" id="msg"></div>
+  </section>
+
+  <section id="tasks">
+    <div class="hero"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18"/></svg></div>
+    <h2>Tasks</h2>
+    <div class="card">
+      <div class="goal"><span>Join our channel</span><b>+150 MNX</b></div>
+    </div>
+    <button id="join" class="ghost" disabled>Open channel</button>
+    <button id="claim" disabled>Check &amp; claim</button>
+    <div class="muted" id="taskmsg"></div>
+  </section>
+
+  <section id="friends">
+    <div class="hero"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 2.5-6 6-6s6 2 6 6M16 5a3.5 3.5 0 0 1 0 6.5M18 15c2 1 3 2.5 3 5"/></svg></div>
+    <h2>Invite friends</h2>
+    <div class="muted">Grow the MineX community with your personal link.</div>
+    <div class="card"><div class="label">Invited friends</div><div class="big" id="count">0</div></div>
+    <button id="invite">Invite a friend</button>
+    <button id="copy" class="ghost">Copy my link</button>
+    <ul class="card steps">
+      <li>Share your personal link</li>
+      <li>Your friend opens the bot with it</li>
+      <li>You get 5% of their daily mining</li>
+    </ul>
+    <div class="muted">Earned from friends: <span id="earned">0.00</span> MNX</div>
+  </section>
+
+  <section id="wallet">
+    <div class="hero"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M6 6l10-3v3M16 13h2"/></svg></div>
+    <h2>Wallet</h2>
+    <div class="card">
+      <div class="label">Available</div>
+      <div class="big"><span class="balance">—</span> <small>MNX</small></div>
+      <div class="bar"><i id="progress"></i></div>
+      <div class="muted">Minimum withdrawal: 12,000 MNX</div>
+    </div>
+    <ul class="card steps">
+      <li>Reach at least 12,000 MNX</li>
+      <li>Hold 15% of the requested amount in your verified wallet</li>
+      <li>Your request is reviewed before payment</li>
+    </ul>
+    <button id="connect">Connect TON Wallet</button>
+    <div class="muted" id="walletmsg"></div>
+    <button disabled>Withdraw (soon)</button>
+  </section>
+</main>
+
+<nav>
+  <button class="active" data-tab="mine"><svg viewBox="0 0 24 24"><path d="M14 10 4 20M6 5c5-2 10 0 13 5M12 3c5 2 8 6 9 11"/></svg>Mine</button>
+  <button data-tab="tasks"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18"/></svg>Tasks</button>
+  <button data-tab="friends"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 2.5-6 6-6s6 2 6 6M16 5a3.5 3.5 0 0 1 0 6.5M18 15c2 1 3 2.5 3 5"/></svg>Friends</button>
+  <button data-tab="wallet"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M6 6l10-3v3M16 13h2"/></svg>Wallet</button>
+</nav>
+
+<script>
+const API = "https://glnifsdlymhagudishjq.supabase.co/functions/v1/minex-api";
+const BOT = "https://t.me/MineX_AutoMiningBot";
+const RATE = 410;
+const tg = window.Telegram.WebApp;
+tg.ready(); tg.expand();
+try { tg.setHeaderColor("#080a12"); tg.setBackgroundColor("#080a12"); } catch {}
+const $ = (id) => document.getElementById(id);
+let startedAt = null;
+let cycleStart = null;
+let skew = 0; // server time minus phone time
+let link = null;
+let loaded = false;
+let busy = false;
+let channel = "";
+
+document.querySelectorAll("nav button").forEach((b) => b.onclick = () => {
+  document.querySelectorAll("nav button, section").forEach((e) => e.classList.remove("active"));
+  b.classList.add("active");
+  tg.HapticFeedback?.selectionChanged();
+  $(b.dataset.tab).classList.add("active");
+});
+
+async function call(action, extra = {}) {
+  busy = true;
+  $("start").disabled = true;
+  try {
+    const res = await fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Init-Data": tg.initData },
+      body: JSON.stringify({ action, ...extra }),
+    });
+    if (!res.ok) throw new Error(res.status);
+    const s = await res.json();
+    startedAt = s.mining_started_at ? Date.parse(s.mining_started_at) : null;
+    cycleStart = s.cycle_start ? Date.parse(s.cycle_start) : null;
+    skew = Date.parse(s.now) - Date.now();
+    link = BOT + "?start=" + s.referral_code;
+    document.querySelectorAll(".balance").forEach((e) => e.textContent = Number(s.balance).toFixed(2));
+    $("count").textContent = s.friends;
+    $("earned").textContent = Number(s.referral_earned || 0).toFixed(2);
+    channel = s.channel || "";
+    $("join").disabled = !channel;
+    $("claim").disabled = !channel || s.task_done;
+    $("claim").textContent = s.task_done ? "Completed ✓" : "Check & claim";
+    $("taskmsg").textContent = s.task_error || (channel ? "" : "Task coming soon");
+    $("progress").style.width = Math.min(100, s.balance / 120) + "%";
+    const goal = Math.min(100, s.balance / 120);
+    $("goalbar").style.width = goal + "%";
+    $("percent").textContent = goal.toFixed(1) + "%";
+    $("state").textContent = startedAt ? "Mining live" : "Not mining";
+    loaded = true;
+    $("connect").textContent = s.wallet ? "Change wallet" : "Connect TON Wallet";
+    $("walletmsg").textContent = s.wallet_error ||
+      (s.wallet ? "Verified ✓ " + s.wallet.slice(0, 8) + "…" + s.wallet.slice(-6) : "");
+    tick();
+    $("msg").textContent = "";
+    document.body.classList.toggle("on", !!startedAt);
+  } catch (e) {
+    $("msg").textContent = tg.initData ? "Connection error (" + e.message + ")" : "Open this app inside Telegram";
+    loaded = false;
+    $("start").textContent = "Retry";
+    $("start").disabled = false;
+  } finally {
+    busy = false;
+    if (loaded) tick();
+  }
+}
+
+$("start").onclick = () => {
+  tg.HapticFeedback?.impactOccurred("medium");
+  call(!loaded ? "me" : startedAt ? "claim" : "start");
+};
+$("join").onclick = () => tg.openTelegramLink("https://t.me/" + channel.replace("@", ""));
+$("claim").onclick = () => { $("claim").disabled = true; call("claim_task"); };
+$("invite").onclick = () => {
+  if (link) tg.openTelegramLink("https://t.me/share/url?url=" + encodeURIComponent(link) + "&text=" + encodeURIComponent("Mine MNX with me on MineX ⛏️"));
+};
+$("copy").onclick = async () => {
+  if (!link) return;
+  try { await navigator.clipboard.writeText(link); $("copy").textContent = "Copied ✓"; }
+  catch { $("copy").textContent = link; }
+};
+
+// Personal 24h cycle. Display only; the server decides if a claim is allowed
+function tick() {
+  if (!loaded) return;
+  const left = cycleStart ? Math.max(0, cycleStart + 86400000 - (Date.now() + skew)) : 86400000;
+  const part = 1 - left / 86400000;
+  const ready = !!startedAt && left === 0;
+  $("next").textContent = !startedAt ? "24:00:00" : ready ? "now" :
+    new Date(Math.ceil(left / 1000) * 1000 - 1).toISOString().slice(11, 19);
+  $("today").textContent = (RATE * part).toFixed(4);
+  $("cycle").style.width = part * 100 + "%";
+  $("ring").style.setProperty("--p", part * 100);
+  if (!busy) {
+    $("start").textContent = !startedAt ? "Start Mining" : ready ? "Claim 410 MNX" : "Mining…";
+    $("start").disabled = !!startedAt && !ready;
+  }
+}
+setInterval(tick, 200);
+
+// TON Connect with ownership proof
+let tc = null;
+if (window.TON_CONNECT_UI) {
+  tc = new TON_CONNECT_UI.TonConnectUI({
+    manifestUrl: new URL("tonconnect-manifest.json", location.href.split(/[?#]/)[0]).href,
+  });
+  tc.uiOptions = { actionsConfiguration: { twaReturnUrl: BOT } };
+  tc.onStatusChange((w) => {
+    const item = w?.connectItems?.tonProof;
+    if (!item?.proof) return;
+    call("wallet_verify", { wallet: {
+      address: w.account.address, chain: w.account.chain,
+      stateInit: w.account.walletStateInit, proof: item.proof,
+    } });
+  });
+}
+
+$("connect").onclick = async () => {
+  if (!tc) { $("walletmsg").textContent = "Wallet library did not load, reopen the app"; return; }
+  $("connect").disabled = true;
+  try {
+    await tc.connectionRestored;
+    if (tc.connected) await tc.disconnect();
+    const res = await fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Init-Data": tg.initData },
+      body: JSON.stringify({ action: "wallet_payload" }),
+    });
+    if (!res.ok) throw new Error(res.status);
+    const { payload } = await res.json();
+    tc.setConnectRequestParameters({ state: "ready", value: { tonProof: payload } });
+    await tc.openModal();
+  } catch (e) {
+    $("walletmsg").textContent = "Could not start connection (" + e.message + ")";
+  } finally {
+    $("connect").disabled = false;
+  }
+};
+
+call("me");
+</script>
+</body>
+</html>
