@@ -124,6 +124,24 @@
   .ic .bi.ton{background:#0098ea}
   .task.done .ic.brand-xx{background:#000;border-color:var(--mint);color:#fff}
   .task.done .ic.brand-tg,.task.done .ic.brand-ton{border-color:var(--mint);background:radial-gradient(circle,#fff 0 13px,transparent 14px)}
+  nav{gap:5px;padding-left:8px;padding-right:8px}
+  .tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}
+  .tiers button{padding:10px 2px;font-size:10px;letter-spacing:0;background:var(--card);border:1px solid var(--line);color:var(--muted)}
+  .tiers svg{display:block;width:44px;height:44px;margin:0 auto 6px}
+  .emblem{width:132px;height:132px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,color-mix(in srgb,var(--c,#c0764a) 38%,transparent),transparent 68%)}
+  .emblem svg{width:108px;height:108px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+  .tiers button.sel{border-color:var(--c);color:var(--text)}
+  .c1{--c:#c0764a}.c2{--c:#b9c4d6}.c3{--c:#dcb454}.c4{--c:#6fd6ff}
+  .prizes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+  .prizes div{border:1px solid var(--line);border-radius:8px;padding:8px 0;font-size:10px;color:var(--muted)}
+  .prizes b{display:block;font-size:13px;color:var(--mint);margin-top:3px}
+  .lr{display:flex;align-items:center;gap:10px;padding:10px 6px;text-align:left;font-size:14px;border-bottom:1px solid var(--line)}
+  .lr:last-child{border-bottom:0}
+  .lr i{flex:none;width:26px;font-style:normal;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+  .lr span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .lr b{font-weight:500;color:var(--gold2);font-variant-numeric:tabular-nums}
+  .lr.up i{color:var(--mint);font-weight:700}
+  .lr.me{background:rgba(70,199,168,.14);border-radius:8px}
 </style>
 </head>
 <body>
@@ -150,6 +168,7 @@
 </div>
 
 <main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="cu1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd2ae"/><stop offset=".5" stop-color="#c46f3f"/><stop offset="1" stop-color="#6e3418"/></linearGradient><linearGradient id="cu2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e89a68"/><stop offset=".5" stop-color="#9c4f28"/><stop offset="1" stop-color="#4a2010"/></linearGradient><linearGradient id="ag1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#b9c6da"/><stop offset="1" stop-color="#66758f"/></linearGradient><linearGradient id="ag2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe7f4"/><stop offset=".5" stop-color="#8494ae"/><stop offset="1" stop-color="#3f4c66"/></linearGradient><linearGradient id="au1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2b8"/><stop offset=".5" stop-color="#e8bb45"/><stop offset="1" stop-color="#9a6a12"/></linearGradient><linearGradient id="au2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0cd66"/><stop offset=".5" stop-color="#b8861f"/><stop offset="1" stop-color="#6b4708"/></linearGradient><linearGradient id="di1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#8fe0ff"/><stop offset="1" stop-color="#2a8fd6"/></linearGradient><linearGradient id="di2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bdf0ff"/><stop offset=".5" stop-color="#3fb4ee"/><stop offset="1" stop-color="#155f9e"/></linearGradient></defs><symbol id="lg1" viewBox="0 0 64 64"><ellipse cx="32" cy="57" rx="22" ry="4" fill="#000" opacity=".4"/><polygon points="10,40 16,22 30,10 46,14 56,30 52,46 38,55 20,52" fill="url(#cu2)" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round"/><polygon points="16,22 30,10 34,26 22,32" fill="url(#cu1)" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round"/><polygon points="30,10 46,14 44,28 34,26" fill="url(#cu1)" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round" opacity=".85"/><polygon points="46,14 56,30 44,28" fill="url(#cu2)" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round"/><polygon points="22,32 34,26 44,28 40,42 26,44" fill="url(#cu1)" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round"/><polygon points="10,40 16,22 22,32 26,44 20,52" fill="url(#cu2)" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round"/><polygon points="44,28 56,30 52,46 40,42" fill="url(#cu2)" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round"/><polygon points="26,44 40,42 38,55 20,52" fill="url(#cu1)" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round" opacity=".7"/><path d="M24 15Q24 20 29 20Q24 20 24 25Q24 20 19 20Q24 20 24 15Z" fill="#fff"/></symbol><symbol id="lg2" viewBox="0 0 64 64"><ellipse cx="32" cy="57" rx="22" ry="4" fill="#000" opacity=".4"/><polygon points="9,30 16.5,33.96 16.5,53 9,49" fill="url(#ag1)" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round"/><polygon points="16.5,33.96 24,32.2 24,48 16.5,53" fill="url(#ag2)" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round"/><polygon points="9,30 17.25,27.36 24,32.2 16.5,33.96" fill="#f4f8ff" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round"/><polygon points="40,26 47.5,30.68 47.5,52 40,48" fill="url(#ag1)" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round"/><polygon points="47.5,30.68 55,28.6 55,47 47.5,52" fill="url(#ag2)" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round"/><polygon points="40,26 48.25,22.88 55,28.6 47.5,30.68" fill="#f4f8ff" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round"/><polygon points="22,13 32.0,20.2 32.0,56 22,52" fill="url(#ag1)" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round"/><polygon points="32.0,20.2 42,17.0 42,51 32.0,56" fill="url(#ag2)" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round"/><polygon points="22,13 33.0,8.2 42,17.0 32.0,20.2" fill="#f4f8ff" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round"/><path d="M27 14Q27 19 32 19Q27 19 27 24Q27 19 22 19Q27 19 27 14Z" fill="#fff"/><path d="M50 24Q50 27 53 27Q50 27 50 30Q50 27 47 27Q50 27 50 24Z" fill="#fff"/></symbol><symbol id="lg3" viewBox="0 0 64 64"><ellipse cx="32" cy="57" rx="22" ry="4" fill="#000" opacity=".4"/><polygon points="8,39 26,39 31,45 3,45" fill="url(#au1)" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round"/><polygon points="3,45 31,45 29,55 5,55" fill="url(#au2)" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round"/><polygon points="7,47.5 27,47.5 26,52.5 8,52.5" fill="url(#au1)" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round" opacity=".55"/><polygon points="38,39 56,39 61,45 33,45" fill="url(#au1)" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round"/><polygon points="33,45 61,45 59,55 35,55" fill="url(#au2)" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round"/><polygon points="37,47.5 57,47.5 56,52.5 38,52.5" fill="url(#au1)" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round" opacity=".55"/><polygon points="23,23 41,23 46,29 18,29" fill="url(#au1)" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round"/><polygon points="18,29 46,29 44,39 20,39" fill="url(#au2)" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round"/><polygon points="22,31.5 42,31.5 41,36.5 23,36.5" fill="url(#au1)" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round" opacity=".55"/><path d="M27 17Q27 22 32 22Q27 22 27 27Q27 22 22 22Q27 22 27 17Z" fill="#fff"/><path d="M52 37.5Q52 41 55.5 41Q52 41 52 44.5Q52 41 48.5 41Q52 41 52 37.5Z" fill="#fff"/></symbol><symbol id="lg4" viewBox="0 0 64 64"><ellipse cx="32" cy="57" rx="22" ry="4" fill="#000" opacity=".4"/><polygon points="16,12 48,12 60,26 32,56 4,26" fill="url(#di2)" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round"/><polygon points="16,12 26,12 22,26 4,26" fill="url(#di1)" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round"/><polygon points="26,12 38,12 42,26 22,26" fill="url(#di2)" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round"/><polygon points="38,12 48,12 60,26 42,26" fill="url(#di1)" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round"/><polygon points="16,12 22,26 26,12" fill="#e6faff" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round"/><polygon points="38,12 42,26 48,12" fill="#e6faff" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round"/><polygon points="4,26 22,26 32,56" fill="url(#di2)" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round"/><polygon points="22,26 42,26 32,56" fill="url(#di1)" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round"/><polygon points="42,26 60,26 32,56" fill="url(#di2)" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linejoin="round"/><path d="M19 11Q19 17 25 17Q19 17 19 23Q19 17 13 17Q19 17 19 11Z" fill="#fff"/><path d="M49 26.5Q49 30 52.5 30Q49 30 49 33.5Q49 30 45.5 30Q49 30 49 26.5Z" fill="#fff"/></symbol></svg>
   <header><div class="brand">MINE<b>X</b></div><div class="chip">MNX · <i class="bi ton"></i>TON</div></header>
 
   <section id="mine" class="active">
@@ -226,6 +245,30 @@
     </div>
   </section>
 
+  <section id="league">
+    <div class="emblem"><svg viewBox="0 0 64 64"><use id="lbig" href="#lg1"/></svg></div>
+    <h2 id="lname">League</h2>
+    <div class="tiers" id="tiers">
+      <button class="c1"><svg viewBox="0 0 64 64"><use href="#lg1"/></svg>Copper Cave</button><button class="c2"><svg viewBox="0 0 64 64"><use href="#lg2"/></svg>Silver Vein</button>
+      <button class="c3"><svg viewBox="0 0 64 64"><use href="#lg3"/></svg>Gold Forge</button><button class="c4"><svg viewBox="0 0 64 64"><use href="#lg4"/></svg>Diamond Core</button>
+    </div>
+    <div class="card">
+      <div class="stats" style="margin:0;border-top:0">
+        <div><span class="label">Your rank</span><b id="lrank">—</b></div>
+        <div><span class="label">Season points</span><b id="lpoints">0</b></div>
+        <div><span class="label">Ends in</span><b id="lends">—</b></div>
+      </div>
+      <div class="muted" id="llast" style="margin-top:12px"></div>
+    </div>
+    <div class="card">
+      <div class="label" id="ptitle" style="text-align:left">Prizes</div>
+      <div class="prizes"><div>1st<b id="p1"></b></div><div>2nd<b id="p2"></b></div><div>3rd<b id="p3"></b></div><div>4–10<b id="p4"></b></div></div>
+      <div class="muted" id="lrule" style="text-align:left"></div>
+    </div>
+    <div class="card" id="board"></div>
+    <div class="muted">Season points: mining, check-in, spin and friend share</div>
+  </section>
+
   <section id="friends">
     <h2>Invite friends</h2>
     <div class="muted">Grow the MineX community with your personal link.</div>
@@ -260,6 +303,7 @@
 <nav>
   <button class="active" data-tab="mine"><svg viewBox="0 0 24 24"><path d="M14 10 4 20M6 5c5-2 10 0 13 5M12 3c5 2 8 6 9 11"/></svg>Home</button>
   <button data-tab="tasks"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18"/></svg>Tasks</button>
+  <button data-tab="league"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4c0 3 1.5 4.5 4 5M16 6h4c0 3-1.5 4.5-4 5M12 13v4M8 20h8M10 17h4"/></svg>League</button>
   <button data-tab="friends"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 2.5-6 6-6s6 2 6 6M16 5a3.5 3.5 0 0 1 0 6.5M18 15c2 1 3 2.5 3 5"/></svg>Friends</button>
   <button data-tab="wallet"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M6 6l10-3v3M16 13h2"/></svg>Wallet</button>
 </nav>
@@ -329,6 +373,11 @@ async function call(action, extra = {}) {
     $("tcount").textContent = n + " / 4";
     $("tbar").style.width = n * 25 + "%";
     renderFriends(s.friend_list || []);
+    if (s.league) {
+      if (!league) shown = s.league.level;
+      league = s.league;
+      renderLeague();
+    }
     $("walletmsg").textContent = s.wallet_error ||
       (s.wallet ? "Connected ✓ " + s.wallet.slice(0, 8) + "…" + s.wallet.slice(-6) : "Not connected");
     $("connect").lastChild.textContent = s.wallet ? "Change wallet" : "Connect TON Wallet";
@@ -376,6 +425,51 @@ function renderFriends(list) {
   });
   if (rows.length) $("flist").replaceChildren(...rows);
 }
+
+const TIERS = ["Copper Cave", "Silver Vein", "Gold Forge", "Diamond Core"];
+let league = null, shown = 1;
+function renderLeague() {
+  if (!league) return;
+  const l = league, mine = shown === l.level;
+  $("lname").textContent = TIERS[shown - 1];
+  $("lbig").setAttribute("href", "#lg" + shown);
+  document.querySelector(".emblem").className = "emblem c" + shown;
+  document.querySelectorAll("#tiers button").forEach((b, i) => b.className = "c" + (i + 1) + (i + 1 === shown ? " sel" : ""));
+  $("lrank").textContent = l.place ? "#" + l.place : "—";
+  $("lpoints").textContent = Math.floor(l.points).toLocaleString("en-US");
+  const x = [1, 2, 4, 8][shown - 1];
+  [5000, 3000, 2000, 700].forEach((v, i) => $("p" + (i + 1)).textContent = (v * x).toLocaleString("en-US"));
+  $("ptitle").textContent = TIERS[shown - 1] + " prizes";
+  $("lrule").textContent = (shown < 4 ? "Top 10 move up to " + TIERS[shown] + "." : "Top 10 win the biggest prizes.") +
+    (shown > 1 ? " No points in a season moves you down." : " No one drops from this league.");
+  $("llast").textContent = !l.last ? "" : "Last season: " + (l.last.place ? "#" + l.last.place : "no points") +
+    (l.last.prize > 0 ? " · won " + l.last.prize.toLocaleString("en-US") : "") +
+    (l.last.to > l.last.from ? " · promoted" : l.last.to < l.last.from ? " · moved down" : "");
+  // Names come from other users: always set as text, never as HTML
+  const rows = l.boards[shown - 1].map((p, i) => {
+    const row = document.createElement("div");
+    row.className = "lr" + (i < 10 ? " up" : "") + (p.me ? " me" : "");
+    const place = document.createElement("i");
+    place.textContent = i + 1;
+    const name = document.createElement("span");
+    name.textContent = p.me && mine ? p.name + " (you)" : p.name;
+    const pts = document.createElement("b");
+    pts.textContent = Math.floor(p.points).toLocaleString("en-US");
+    row.append(place, name, pts);
+    return row;
+  });
+  const empty = document.createElement("div");
+  empty.className = "muted";
+  empty.textContent = "No players with points here yet";
+  $("board").replaceChildren(...(rows.length ? rows : [empty]));
+}
+document.querySelectorAll("#tiers button").forEach((b, i) => b.onclick = () => { shown = i + 1; renderLeague(); });
+setInterval(() => {
+  if (!league) return;
+  const t = Math.max(0, Math.floor((Date.parse(league.ends_at) - Date.now() - skew) / 1000));
+  const two = (n) => String(n).padStart(2, "0");
+  $("lends").textContent = Math.floor(t / 86400) + "d " + two(Math.floor(t / 3600) % 24) + ":" + two(Math.floor(t / 60) % 60);
+}, 500);
 
 $("start").onclick = () => {
   tg.HapticFeedback?.impactOccurred("medium");
