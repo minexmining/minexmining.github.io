@@ -31,8 +31,13 @@
   button.ghost{background:transparent;border-color:var(--line);color:var(--text)}
   input{width:100%;padding:13px;margin:12px 0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:15px;outline:none}
   input:focus{border-color:var(--gold)}
-  #tank{position:relative;width:220px;height:220px;margin:4px auto 16px;border-radius:50%;overflow:hidden;background:#07102a;
-        border:2px solid var(--gold);box-shadow:0 0 0 7px rgba(184,146,63,.1),inset 0 8px 30px rgba(0,0,0,.6)}
+  .ring{position:relative;width:248px;height:248px;margin:20px auto 18px;border-radius:50%;padding:13px;
+        background:linear-gradient(145deg,#e6c97e,#7d5e22 45%,#d1ad5c 75%,#6f531c);box-shadow:0 14px 30px rgba(0,0,0,.5),0 0 26px rgba(184,146,63,.25)}
+  .ring .bulbs i{animation:none;opacity:.35}
+  .ring.on .bulbs i{animation:blink 1.6s ease-in-out infinite}
+  .ring.on .bulbs i:nth-child(even){animation-delay:.8s}
+  #tank{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#17306a,#07102a 75%);
+        box-shadow:0 0 0 2px #06102a,inset 0 8px 30px rgba(0,0,0,.6)}
   #liquid{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#d1ad5c,#a27f31 55%,#73561f);transition:height .4s}
   #liquid:before,#liquid:after{content:"";position:absolute;left:0;right:0;bottom:calc(100% - .5px);height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='14' viewBox='0 0 110 14'%3E%3Cpath fill='%23d1ad5c' fill-opacity='1' d='M0 7C18 0 37 0 55 7S92 14 110 7V14H0Z'/%3E%3C/svg%3E") repeat-x;animation:wave 3s linear infinite}
   #liquid:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='14' viewBox='0 0 110 14'%3E%3Cpath fill='%23dcbc6e' fill-opacity='0.45' d='M0 7C18 0 37 0 55 7S92 14 110 7V14H0Z'/%3E%3C/svg%3E");height:14px;margin-bottom:4px;animation:wave 5s linear infinite reverse}
@@ -40,10 +45,9 @@
   #tank .in{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-shadow:0 1px 3px #050b1f,0 0 14px #050b1f}
   #tank .label{color:#fff}
   #today{font-size:50px;font-weight:200;font-variant-numeric:tabular-nums}
-  .stats{display:flex;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:16px}
-  .stats div{flex:1;padding:12px 0}
-  .stats div+div{border-left:1px solid var(--line)}
-  .stats b{display:block;font-size:15px;font-weight:500;margin-top:4px;font-variant-numeric:tabular-nums}
+  .stats{display:flex;gap:10px;margin-bottom:14px}
+  .stats div{flex:1;padding:11px 0;border-radius:12px;border:1px solid rgba(70,199,168,.35);background:rgba(8,17,43,.7)}
+  .stats b{display:block;font-size:17px;font-weight:600;margin-top:4px;color:var(--gold2);font-variant-numeric:tabular-nums}
   .days{display:flex;gap:6px;margin:14px 0}
   .days div{flex:1;border-radius:8px;padding:9px 0;border:1px solid var(--line);font-size:10px;color:var(--muted)}
   .days b{display:block;font-size:13px;font-weight:500;color:var(--text);margin-top:3px}
@@ -55,11 +59,21 @@
   .item b{font-weight:500;color:var(--gold2);font-variant-numeric:tabular-nums}
   .goal{display:flex;justify-content:space-between;align-items:center}
   .goal b{color:var(--gold);font-weight:600;font-size:13px}
-  .wheelbox{position:relative;width:200px;height:200px;margin:14px auto 18px}
-  .wheelbox:before{content:"";position:absolute;top:-5px;left:50%;margin-left:-7px;z-index:2;border:7px solid transparent;border-top:13px solid var(--gold2)}
-  #wheel{width:100%;height:100%;border-radius:50%;border:2px solid var(--gold);position:relative;transition:transform 3s cubic-bezier(.15,.8,.15,1);
-         background:conic-gradient(#1a2e62 0 72deg,#0c1738 72deg 144deg,#1a2e62 144deg 216deg,#0c1738 216deg 288deg,#5a4519 288deg)}
-  #wheel span{position:absolute;left:50%;top:50%;width:44px;margin:-10px 0 0 -22px;font-size:14px;font-weight:500;color:var(--gold2)}
+  .spincard{border-color:rgba(70,199,168,.45);background:radial-gradient(90% 60% at 50% 45%,rgba(70,199,168,.14),transparent 70%),linear-gradient(165deg,#0e1a3b,#09122a)}
+  .tag{color:var(--mint);font-size:11px;font-weight:600;border:1px solid rgba(70,199,168,.45);border-radius:20px;padding:4px 10px}
+  .wheelbox{position:relative;width:240px;height:240px;margin:20px auto 16px;border-radius:50%;padding:13px;
+            background:linear-gradient(145deg,#e6c97e,#7d5e22 45%,#d1ad5c 75%,#6f531c);box-shadow:0 14px 30px rgba(0,0,0,.5),0 0 26px rgba(184,146,63,.25)}
+  .wheelbox:before{content:"";position:absolute;top:-6px;left:50%;margin-left:-11px;z-index:3;border:11px solid transparent;border-top:22px solid var(--mint);filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+  .bulbs i{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#fff6d8;box-shadow:0 0 6px #fff1c4;animation:blink 1.6s ease-in-out infinite}
+  .bulbs i:nth-child(even){animation-delay:.8s}
+  @keyframes blink{50%{opacity:.3}}
+  #wheel{width:100%;height:100%;border-radius:50%;position:relative;box-shadow:0 0 0 2px #06102a;transition:transform 3s cubic-bezier(.15,.8,.15,1);
+         background:radial-gradient(circle,transparent 45%,rgba(0,0,0,.35)),
+                    repeating-conic-gradient(transparent 0 71.2deg,#d1ad5c 71.2deg 72deg),
+                    conic-gradient(#1c3470 0 72deg,#12705f 72deg 144deg,#1c3470 144deg 216deg,#12705f 216deg 288deg,#a8842f 288deg)}
+  #wheel span{position:absolute;left:50%;top:50%;width:50px;margin:-11px 0 0 -25px;font-size:17px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+  .hub{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px;z-index:2;border-radius:50%;display:flex;align-items:center;justify-content:center;
+       font-size:11px;font-weight:700;letter-spacing:2px;color:var(--gold2);background:radial-gradient(circle at 35% 30%,#22386f,#08112b);border:3px solid #d1ad5c;box-shadow:0 4px 12px rgba(0,0,0,.6)}
   .steps{text-align:left;list-style:none;margin:0;padding:6px 18px;counter-reset:n}
   .steps li{display:flex;gap:14px;align-items:center;padding:12px 0;font-size:13px;counter-increment:n}
   .steps li+li{border-top:1px solid var(--line)}
@@ -175,9 +189,13 @@
     <div class="label">Your points</div>
     <div class="big"><span class="balance">—</span> <small>PTS</small></div>
 
-    <div class="card">
+    <div class="card spincard">
+      <div class="goal"><span class="label">Mining</span><span class="tag">Full every 6 hours</span></div>
+      <div class="ring" id="ring">
+      <div class="bulbs"></div>
       <div id="tank"><div id="liquid"></div>
         <div class="in"><span class="label">Mined</span><span id="today">0</span><span class="label">of <span id="cap">330</span></span></div>
+      </div>
       </div>
       <div class="stats">
         <div><span class="label">Rate / hour</span><b id="rate">55</b></div>
@@ -195,15 +213,20 @@
       <button id="checkin" disabled>Claim</button>
     </div>
 
-    <div class="card">
-      <div class="label">Daily spin</div>
-      <div class="wheelbox"><div id="wheel">
-        <span style="transform:rotate(36deg) translateY(-66px)">20</span>
-        <span style="transform:rotate(108deg) translateY(-66px)">50</span>
-        <span style="transform:rotate(180deg) translateY(-66px)">100</span>
-        <span style="transform:rotate(252deg) translateY(-66px)">200</span>
-        <span style="transform:rotate(324deg) translateY(-66px)">500</span>
-      </div></div>
+    <div class="card spincard">
+      <div class="goal"><span class="label">Lucky spin</span><span class="tag">Every 3 hours</span></div>
+      <div class="wheelbox">
+        <div class="bulbs"></div>
+        <div id="wheel">
+          <span style="transform:rotate(36deg) translateY(-72px)">20</span>
+          <span style="transform:rotate(108deg) translateY(-72px)">50</span>
+          <span style="transform:rotate(180deg) translateY(-72px)">100</span>
+          <span style="transform:rotate(252deg) translateY(-72px)">200</span>
+          <span style="transform:rotate(324deg) translateY(-72px)">500</span>
+        </div>
+        <div class="hub">SPIN</div>
+      </div>
+      <div class="muted" id="spinwon" style="margin-bottom:10px">Win up to 500 points</div>
       <button id="spin" disabled>Spin for free</button>
     </div>
 
@@ -315,6 +338,9 @@ const CYCLE = 6 * 3600000;
 let rate = 55;
 let spinning = false;
 let turns = 0;
+let spinNext = 0; // when the next spin opens (server time, ms)
+document.querySelectorAll(".bulbs").forEach((box) => box.innerHTML = Array.from({ length: 16 }, (_, i) =>
+  '<i style="transform:rotate(' + i * 22.5 + 'deg) translateY(' + (box.closest(".ring") ? -117 : -113) + 'px)"></i>').join(""));
 const tg = window.Telegram.WebApp;
 tg.ready(); tg.expand();
 try { tg.setHeaderColor("#050a1c"); tg.setBackgroundColor("#050a1c"); } catch {}
@@ -392,8 +418,10 @@ async function call(action, extra = {}) {
     $("checkinfo").textContent = s.checkin_done ? "Done for today ✓" : "Today: +" + s.checkin_points;
     $("checkin").disabled = s.checkin_done;
     if (!spinning) {
+      spinNext = s.spin_next ? Date.parse(s.spin_next) : 0;
       $("spin").disabled = s.spin != null;
-      $("spin").textContent = s.spin != null ? "You won " + s.spin + " · back tomorrow" : "Spin for free";
+      $("spin").textContent = s.spin != null ? "Come back soon" : "Spin for free";
+      $("spinwon").textContent = s.spin != null ? "You won " + s.spin + " points 🎉" : "Win up to 500 points";
     }
     tick();
     $("msg").textContent = "";
@@ -489,11 +517,21 @@ $("copy").onclick = async () => {
 // 6-hour storage. Display only; the server decides if a claim is allowed
 function tick() {
   if (!loaded) return;
+  if (spinNext && !spinning) {
+    const wait = Math.ceil((spinNext - Date.now() - skew) / 1000);
+    if (wait > 0) $("spin").textContent = "Next spin in " + new Date(wait * 1000).toISOString().slice(11, 19);
+    else {
+      spinNext = 0;
+      $("spin").disabled = false;
+      $("spin").textContent = "Spin for free";
+    }
+  }
   const passed = startedAt && cycleStart ? Math.min(CYCLE, Math.max(0, Date.now() + skew - cycleStart)) : 0;
   const part = passed / CYCLE;
   const ready = !!startedAt && passed === CYCLE;
   $("today").textContent = Math.floor(rate * 6 * part);
   $("liquid").style.height = part * 100 + "%";
+  $("ring").classList.toggle("on", !!startedAt && !ready);
   $("next").textContent = ready ? "Ready" : new Date(Math.ceil((CYCLE - passed) / 1000) * 1000).toISOString().slice(11, 19);
   if (!busy) {
     $("start").textContent = !startedAt ? "Start Mining" : ready ? "Claim " + rate * 6 + " points" : "Mining…";
