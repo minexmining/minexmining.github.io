@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>MineX</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://sad.adsgram.ai/js/sad.min.js"></script>
 <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -251,6 +252,23 @@
   .friend,.friend+.friend{border:1px solid var(--line);border-radius:14px;background:linear-gradient(165deg,#0e1a3b,#09122a);padding:9px 12px}
   .friend small{border:1px solid var(--line);border-radius:20px;padding:4px 9px}
   .friend small.on{border-color:rgba(70,199,168,.5);background:rgba(70,199,168,.12)}
+  /* rewarded ads */
+  .screen{position:relative;margin:16px 0 14px;height:158px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;overflow:hidden;
+          border:2px solid var(--gold);background:radial-gradient(60% 80% at 50% 40%,#1d3a82,#07102a 75%);box-shadow:inset 0 0 30px rgba(0,0,0,.55),0 0 20px rgba(184,146,63,.25)}
+  .screen:before,.screen:after{content:"";position:absolute;top:0;bottom:0;width:16px;background:repeating-linear-gradient(transparent 0 9px,rgba(220,188,110,.55) 9px 17px,transparent 17px 22px)}
+  .screen:before{left:7px;width:10px}.screen:after{right:7px;width:10px}
+  .play{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#ffe9a8,#d1ad5c 55%,#8a6a26);animation:pulse 1.8s ease-out infinite}
+  .play svg{width:30px;height:30px;margin-left:4px;fill:#3d2c08}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(220,188,110,.55)}100%{box-shadow:0 0 0 18px rgba(220,188,110,0)}}
+  .coin{position:absolute;top:10px;right:26px;padding:4px 10px;border-radius:20px;font-size:13px;font-weight:700;color:#3d2c08;background:linear-gradient(135deg,#ffe9a8,#d1ad5c)}
+  .adsum{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .adsum b{font-size:18px;color:var(--gold2);font-variant-numeric:tabular-nums}
+  .adsum small{font-size:11px;font-weight:500;color:var(--muted)}
+  .adbar{display:flex;gap:4px;margin-bottom:14px}
+  .adbar i{flex:1;height:7px;border-radius:7px;background:rgba(255,255,255,.09)}
+  .adbar i.on{background:linear-gradient(90deg,#23907a,#52d3b3);box-shadow:0 0 7px rgba(70,199,168,.6)}
+  #admsg{margin-top:8px}
+  #admsg:empty{display:none}
 </style>
 </head>
 <body>
@@ -298,6 +316,19 @@
       </div>
       <button id="start" disabled>Loading…</button>
       <div class="muted" id="msg"></div>
+    </div>
+
+    <div class="card spincard">
+      <div class="goal"><span class="label">Watch &amp; earn</span><span class="tag" id="adcount">0 / 10 today</span></div>
+      <div class="screen" id="screen">
+        <span class="coin">+100</span>
+        <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <span class="muted">Watch to the end to collect</span>
+      </div>
+      <div class="adsum"><span class="label">Earned today</span><b><span id="adsum">0</span> <small>/ 1,000 PTS</small></b></div>
+      <div class="adbar" id="adbar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <button id="watch" disabled>Watch ad</button>
+      <div class="muted" id="admsg"></div>
     </div>
 
     <div class="card spincard">
@@ -414,7 +445,7 @@
     </div>
     <div class="label" style="align-self:flex-start;margin:6px 4px 0">Leaderboard</div>
     <div id="board"></div>
-    <div class="muted">Season points: mining, check-in, spin, post tasks and friend share</div>
+    <div class="muted">Season points: mining, check-in, spin, ads, post tasks and friend share</div>
   </section>
 
   <section id="friends">
@@ -775,6 +806,45 @@ for (const k of ["tg", "x"]) {
   };
   $("got-" + k).onclick = () => { $("got-" + k).disabled = true; call("react", { post: posts[k].id }); };
 }
+
+// Rewarded ads: AdsGram tells our server about a full view; the app only refreshes
+const AD_BLOCK = "68432";
+let ads = null;
+let adBusy = false;
+function renderAds() {
+  const n = Math.min(10, Number(state?.ads_today || 0));
+  $("adcount").textContent = n + " / 10 today";
+  $("adsum").textContent = (n * 100).toLocaleString("en-US");
+  document.querySelectorAll("#adbar i").forEach((d, i) => d.className = i < n ? "on" : "");
+  if (adBusy) return;
+  $("watch").disabled = !loaded || n >= 10;
+  $("watch").textContent = n >= 10 ? "Come back tomorrow" : "Watch ad";
+}
+setInterval(renderAds, 500);
+$("screen").onclick = () => { if (!$("watch").disabled) $("watch").click(); };
+$("watch").onclick = async () => {
+  if (!window.Adsgram) { $("admsg").textContent = "Ads are not available right now"; return; }
+  adBusy = true;
+  $("watch").disabled = true;
+  $("admsg").textContent = "";
+  const before = Number(state?.ads_today || 0);
+  try {
+    ads ??= window.Adsgram.init({ blockId: AD_BLOCK });
+    await ads.show();
+    $("watch").textContent = "Adding your points…";
+    for (let i = 0; i < 5 && Number(state?.ads_today || 0) <= before; i++) {
+      await new Promise((done) => setTimeout(done, 2000));
+      await call("me");
+    }
+    const added = Number(state?.ads_today || 0) > before;
+    $("admsg").textContent = added ? "+100 points added ✓" : "Points are on the way, check again soon";
+    if (added) tg.HapticFeedback?.notificationOccurred("success");
+  } catch {
+    $("admsg").textContent = "No ad was completed. Try again later";
+  }
+  adBusy = false;
+  renderAds();
+};
 
 let followed = false;
 $("xopen").onclick = () => $("t-x").classList.toggle("expand");
