@@ -269,6 +269,30 @@
   .adbar i.on{background:linear-gradient(90deg,#23907a,#52d3b3);box-shadow:0 0 7px rgba(70,199,168,.6)}
   #admsg{margin-top:8px}
   #admsg:empty{display:none}
+  /* wallet */
+  .tcard{width:100%;text-align:left;padding:18px;border-radius:22px;border:1px solid var(--gold);position:relative;overflow:hidden;
+         background:radial-gradient(90% 90% at 100% 0,rgba(42,170,255,.45),transparent 60%),linear-gradient(135deg,#17306a,#081230 65%);box-shadow:0 16px 32px rgba(0,0,0,.45),0 0 22px rgba(184,146,63,.2)}
+  .tcard.on{border-color:var(--mint);box-shadow:0 16px 32px rgba(0,0,0,.45),0 0 24px rgba(70,199,168,.28)}
+  .tc-top,.tc-bottom{display:flex;justify-content:space-between;align-items:center}
+  .tc-brand{font-weight:600;font-size:14px}
+  .tc-brand .bi{background:#4db8ff}
+  .tc-state{font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;border:1px solid var(--line);color:var(--muted);background:rgba(5,10,28,.5)}
+  .tcard.on .tc-state{color:var(--mint);border-color:rgba(70,199,168,.55)}
+  .tc-chip{width:42px;height:31px;margin:20px 0 14px;border-radius:7px;background:linear-gradient(135deg,#ffe9a8,#d1ad5c 55%,#8a6a26);box-shadow:inset 0 0 0 1px rgba(61,44,8,.4)}
+  .tc-addr{font-family:ui-monospace,Menlo,monospace;font-size:16px;letter-spacing:1px;margin-bottom:20px;white-space:nowrap}
+  .tc-bottom b{display:block;margin-top:3px;font-size:24px;font-weight:600;color:var(--gold2);font-variant-numeric:tabular-nums}
+  .tc-bottom small{font-size:11px;color:var(--muted)}
+  .tc-logo{align-self:flex-end;font-size:13px;font-weight:700;letter-spacing:4px}
+  .tc-logo em{font-style:normal;color:var(--gold)}
+  .wrow{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:12px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(165deg,#0e1a3b,#09122a)}
+  .wrow u{flex:none;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--gold2);background:rgba(184,146,63,.14);border:1px solid rgba(184,146,63,.4)}
+  .wrow div{flex:1}
+  .wrow strong{display:block;font-size:14px}
+  .wrow span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+  .wrow b{color:var(--gold2);font-size:14px}
+  .wrow.done b{color:var(--mint)}
+  .wrow em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:4px 10px}
+  #walletmsg:empty{display:none}
 </style>
 </head>
 <body>
@@ -470,13 +494,20 @@
 
   <section id="wallet">
     <h2>Wallet</h2>
-    <div class="card">
-      <div class="label">Your points</div>
-      <div class="big"><span class="balance">—</span> <small>PTS</small></div>
+    <div class="tcard" id="wcard">
+      <div class="tc-top"><span class="tc-brand"><i class="bi ton"></i>TON Wallet</span><span class="tc-state" id="wstate">Not connected</span></div>
+      <div class="tc-chip"></div>
+      <div class="tc-addr" id="waddr">•••• •••• •••• ••••</div>
+      <div class="tc-bottom">
+        <div><span class="label">Your points</span><b><span class="balance">—</span> <small>PTS</small></b></div>
+        <span class="tc-logo">MINE<em>X</em></span>
+      </div>
     </div>
-    <div class="card muted">Connect your wallet and get <b style="color:var(--mint)">+5,000 points</b> once. Withdrawals are not open yet.</div>
     <button id="connect"><i class="bi ton"></i>Connect TON Wallet</button>
     <div class="muted" id="walletmsg"></div>
+    <div class="wrow" id="wbonus"><u>★</u><div><strong>Connection bonus</strong><span>One time, when you connect</span></div><b id="wbonusv">+5,000</b></div>
+    <div class="wrow"><u>🔒</u><div><strong>Stay safe</strong><span>MineX never asks for your 24-word recovery phrase</span></div></div>
+    <div class="wrow"><u>⏳</u><div><strong>Withdrawals</strong><span>Not open yet</span></div><em>Soon</em></div>
   </section>
 </main>
 
@@ -574,8 +605,12 @@ async function call(action, extra = {}) {
       league = s.league;
       renderLeague();
     }
-    $("walletmsg").textContent = s.wallet_error ||
-      (s.wallet ? "Connected ✓ " + s.wallet.slice(0, 8) + "…" + s.wallet.slice(-6) : "Not connected");
+    $("walletmsg").textContent = s.wallet_error || "";
+    $("wcard").classList.toggle("on", !!s.wallet);
+    $("wstate").textContent = s.wallet ? "Connected ✓" : "Not connected";
+    $("waddr").textContent = s.wallet ? s.wallet.slice(0, 8) + " •••• " + s.wallet.slice(-6) : "•••• •••• •••• ••••";
+    $("wbonus").classList.toggle("done", !!s.wallet);
+    $("wbonusv").textContent = s.wallet ? "Received ✓" : "+5,000";
     $("connect").lastChild.textContent = s.wallet ? "Change wallet" : "Connect TON Wallet";
     rate = s.rate;
     $("rate").textContent = rate;
