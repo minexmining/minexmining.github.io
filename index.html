@@ -164,6 +164,37 @@
   .lr b{font-weight:500;color:var(--gold2);font-variant-numeric:tabular-nums}
   .lr.up i{color:var(--mint);font-weight:700}
   .lr.me{background:rgba(70,199,168,.14);border-radius:8px}
+  /* league layout */
+  .lhero{border:1px solid color-mix(in srgb,var(--c) 65%,transparent);background:radial-gradient(80% 55% at 50% 30%,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%),linear-gradient(165deg,#0e1a3b,#09122a)}
+  .lhero .emblem{margin:2px auto -4px}
+  .lhero h2{color:var(--c)}
+  .lhero #llast{margin-top:10px}
+  .lhero #llast:empty{display:none}
+  .tag b{font-variant-numeric:tabular-nums}
+  .mystats{display:flex;gap:10px;margin-top:14px}
+  .mystats div{flex:1;padding:11px 0;border-radius:12px;background:rgba(5,10,28,.65);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+  .mystats b{display:block;margin-top:4px;font-size:22px;font-weight:600;color:var(--gold2);font-variant-numeric:tabular-nums}
+  .tiers button{border-radius:14px}
+  .tiers button.sel{background:linear-gradient(165deg,color-mix(in srgb,var(--c) 28%,#0a1330),#0a1330);box-shadow:0 0 14px color-mix(in srgb,var(--c) 45%,transparent)}
+  .podium{display:flex;align-items:flex-end;gap:8px;margin:14px 0 8px}
+  .podium div{flex:1;border-radius:14px 14px 8px 8px;border:1px solid var(--m);background:linear-gradient(color-mix(in srgb,var(--m) 30%,transparent),rgba(8,17,43,.7));padding:10px 0;height:88px}
+  .podium .m1{--m:#dcb454;height:112px;padding-top:18px}
+  .podium .m2{--m:#b9c4d6}
+  .podium .m3{--m:#c0764a;height:78px;padding-top:7px}
+  .podium u,.lr i{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;text-decoration:none;font-style:normal;font-weight:700;font-size:13px}
+  .podium u{margin:0 auto 8px;background:var(--m);color:#0a1330}
+  .podium b{display:block;font-size:16px;font-weight:600}
+  .rest{display:flex;justify-content:space-between;padding:12px 14px;margin-bottom:10px;border-radius:10px;border:1px solid var(--line);font-size:13px;color:var(--muted)}
+  .rest b{color:var(--mint)}
+  #board{width:100%;display:flex;flex-direction:column;gap:7px}
+  .lr,.lr:last-child{border:1px solid var(--line);border-radius:14px;background:linear-gradient(165deg,#0e1a3b,#09122a);padding:9px 12px}
+  .lr i{background:rgba(255,255,255,.05)}
+  .lr.r1,.lr.r2,.lr.r3{border-color:var(--m)}
+  .lr.r1{--m:#dcb454}.lr.r2{--m:#b9c4d6}.lr.r3{--m:#c0764a}
+  .lr.r1 i,.lr.r2 i,.lr.r3 i{background:var(--m);color:#0a1330}
+  .lr.me{background:rgba(70,199,168,.18);border-color:var(--mint);border-radius:14px;box-shadow:0 0 12px rgba(70,199,168,.3)}
+  .zone{display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--mint);margin:4px 0}
+  .zone:before,.zone:after{content:"";flex:1;border-top:1px dashed rgba(70,199,168,.5)}
 </style>
 </head>
 <body>
@@ -296,26 +327,30 @@
   </section>
 
   <section id="league">
-    <div class="emblem"><svg viewBox="0 0 64 64"><use id="lbig" href="#lg1"/></svg></div>
-    <h2 id="lname">League</h2>
+    <div class="card lhero c1" id="lhero">
+      <div class="goal"><span class="label">League season</span><span class="tag">Ends in <b id="lends">—</b></span></div>
+      <div class="emblem"><svg viewBox="0 0 64 64"><use id="lbig" href="#lg1"/></svg></div>
+      <h2 id="lname">League</h2>
+      <div class="mystats">
+        <div><span class="label">Your rank</span><b id="lrank">—</b></div>
+        <div><span class="label">Season points</span><b id="lpoints">0</b></div>
+      </div>
+      <div class="muted" id="llast"></div>
+    </div>
     <div class="tiers" id="tiers">
       <button class="c1"><svg viewBox="0 0 64 64"><use href="#lg1"/></svg>Copper Cave</button><button class="c2"><svg viewBox="0 0 64 64"><use href="#lg2"/></svg>Silver Vein</button>
       <button class="c3"><svg viewBox="0 0 64 64"><use href="#lg3"/></svg>Gold Forge</button><button class="c4"><svg viewBox="0 0 64 64"><use href="#lg4"/></svg>Diamond Core</button>
     </div>
     <div class="card">
-      <div class="stats" style="margin:0;border-top:0">
-        <div><span class="label">Your rank</span><b id="lrank">—</b></div>
-        <div><span class="label">Season points</span><b id="lpoints">0</b></div>
-        <div><span class="label">Ends in</span><b id="lends">—</b></div>
+      <div class="label" id="ptitle">Prizes</div>
+      <div class="podium">
+        <div class="m2"><u>2</u><b id="p2"></b></div><div class="m1"><u>1</u><b id="p1"></b></div><div class="m3"><u>3</u><b id="p3"></b></div>
       </div>
-      <div class="muted" id="llast" style="margin-top:12px"></div>
+      <div class="rest"><span>Places 4–10</span><b id="p4"></b></div>
+      <div class="muted" id="lrule"></div>
     </div>
-    <div class="card">
-      <div class="label" id="ptitle" style="text-align:left">Prizes</div>
-      <div class="prizes"><div>1st<b id="p1"></b></div><div>2nd<b id="p2"></b></div><div>3rd<b id="p3"></b></div><div>4–10<b id="p4"></b></div></div>
-      <div class="muted" id="lrule" style="text-align:left"></div>
-    </div>
-    <div class="card" id="board"></div>
+    <div class="label" style="align-self:flex-start;margin:6px 4px 0">Leaderboard</div>
+    <div id="board"></div>
     <div class="muted">Season points: mining, check-in, spin, post tasks and friend share</div>
   </section>
 
@@ -499,6 +534,7 @@ function renderLeague() {
   const l = league, mine = shown === l.level;
   $("lname").textContent = TIERS[shown - 1];
   $("lbig").setAttribute("href", "#lg" + shown);
+  $("lhero").className = "card lhero c" + shown;
   document.querySelector(".emblem").className = "emblem c" + shown;
   document.querySelectorAll("#tiers button").forEach((b, i) => b.className = "c" + (i + 1) + (i + 1 === shown ? " sel" : ""));
   $("lrank").textContent = l.place ? "#" + l.place : "—";
@@ -514,7 +550,7 @@ function renderLeague() {
   // Names come from other users: always set as text, never as HTML
   const rows = l.boards[shown - 1].map((p, i) => {
     const row = document.createElement("div");
-    row.className = "lr" + (i < 10 ? " up" : "") + (p.me ? " me" : "");
+    row.className = "lr" + (i < 3 ? " r" + (i + 1) : "") + (i < 10 ? " up" : "") + (p.me ? " me" : "");
     const place = document.createElement("i");
     place.textContent = i + 1;
     const name = document.createElement("span");
@@ -527,6 +563,13 @@ function renderLeague() {
   const empty = document.createElement("div");
   empty.className = "muted";
   empty.textContent = "No players with points here yet";
+  // A line under the 10th player shows who moves up
+  if (shown < 4 && rows.length > 10) {
+    const zone = document.createElement("div");
+    zone.className = "zone";
+    zone.textContent = "Promotion line";
+    rows.splice(10, 0, zone);
+  }
   $("board").replaceChildren(...(rows.length ? rows : [empty]));
 }
 document.querySelectorAll("#tiers button").forEach((b, i) => b.onclick = () => { shown = i + 1; renderLeague(); });
