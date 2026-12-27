@@ -48,12 +48,15 @@
   .stats{display:flex;gap:10px;margin-bottom:14px}
   .stats div{flex:1;padding:11px 0;border-radius:12px;border:1px solid rgba(70,199,168,.35);background:rgba(8,17,43,.7)}
   .stats b{display:block;font-size:17px;font-weight:600;margin-top:4px;color:var(--gold2);font-variant-numeric:tabular-nums}
-  .days{display:flex;gap:6px;margin:14px 0}
-  .days div{flex:1;border-radius:8px;padding:9px 0;border:1px solid var(--line);font-size:10px;color:var(--muted)}
-  .days b{display:block;font-size:13px;font-weight:500;color:var(--text);margin-top:3px}
-  .days .done{background:rgba(184,146,63,.18);border-color:rgba(184,146,63,.5)}
-  .days .done b{color:var(--gold)}
-  .days .now{border-color:var(--gold)}
+  .days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 14px}
+  .days div{position:relative;border-radius:14px;padding:9px 0 8px;border:1px solid var(--line);background:rgba(8,17,43,.7);font-size:10px;color:var(--muted)}
+  .days u{display:block;width:24px;height:24px;margin:6px auto 4px;border-radius:50%;text-decoration:none;font-size:12px;font-weight:700;line-height:24px;
+          color:#3d2c08;background:radial-gradient(circle at 35% 30%,#ffe9a8,#d1ad5c 55%,#8a6a26);box-shadow:0 2px 6px rgba(0,0,0,.45)}
+  .days u:before{content:"★"}
+  .days b{display:block;font-size:13px;font-weight:600;color:var(--text)}
+  .days .big7{grid-column:span 2;border-color:var(--gold);background:linear-gradient(135deg,rgba(184,146,63,.35),rgba(8,17,43,.7))}
+  .days .big7 u{width:30px;height:30px;line-height:30px;margin:3px auto 1px;font-size:15px}
+  .days .now{border-color:var(--gold2);box-shadow:0 0 0 1px var(--gold2),0 0 14px rgba(220,188,110,.45)}
   .item{display:flex;align-items:center;justify-content:space-between;text-align:left;font-size:14px;padding:9px 0}
   .item+.item{border-top:1px solid var(--line)}
   .item b{font-weight:500;color:var(--gold2);font-variant-numeric:tabular-nums}
@@ -99,8 +102,10 @@
   /* second accent: emerald for earnings, progress and done states */
   .big small,.goal b,#rate,#next,.item b{color:var(--mint)}
   .chip{color:var(--mint);border-color:rgba(70,199,168,.45)}
-  .days .done{background:rgba(70,199,168,.14);border-color:rgba(70,199,168,.55)}
+  .days .done{background:rgba(70,199,168,.16);border-color:rgba(70,199,168,.6)}
   .days .done b{color:var(--mint)}
+  .days .done u{color:#041b17;background:radial-gradient(circle at 35% 30%,#9ff0da,#46c7a8 60%,#23907a)}
+  .days .done u:before{content:"✓"}
   #start:not(:disabled),#claim:not(:disabled),#enter:not(:disabled){background:linear-gradient(135deg,#1f8d77,#52d3b3 50%,#23907a);border-color:var(--mint);color:#041b17}
   .progress .bar{height:4px;border-radius:4px;background:var(--line);margin-top:12px;overflow:hidden}
   .progress .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b8923f,var(--mint));transition:width .5s}
@@ -208,11 +213,18 @@
       <div class="muted" id="msg"></div>
     </div>
 
-    <div class="card">
-      <div class="goal"><span class="label">Daily check-in</span><span class="muted" id="checkinfo"></span></div>
+    <div class="card spincard">
+      <div class="goal"><span class="label">Daily check-in</span><span class="tag">7-day streak</span></div>
       <div class="days">
-        <div>Day 1<b>200</b></div><div>Day 2<b>400</b></div><div>Day 3<b>600</b></div><div>Day 4<b>800</b></div><div>Day 5<b>1000</b></div>
+        <div>Day 1<u></u><b>200</b></div>
+        <div>Day 2<u></u><b>400</b></div>
+        <div>Day 3<u></u><b>600</b></div>
+        <div>Day 4<u></u><b>800</b></div>
+        <div>Day 5<u></u><b>1000</b></div>
+        <div>Day 6<u></u><b>1200</b></div>
+        <div class="big7">Day 7<u></u><b>1400</b></div>
       </div>
+      <div class="muted" id="checkinfo" style="margin-bottom:10px"></div>
       <button id="checkin" disabled>Claim</button>
     </div>
 
@@ -438,7 +450,8 @@ async function call(action, extra = {}) {
     const day = s.checkin_points / 200;
     const claimed = s.checkin_done ? day : day - 1;
     document.querySelectorAll(".days div").forEach((d, i) => {
-      d.className = i < claimed ? "done" : !s.checkin_done && i === day - 1 ? "now" : "";
+      d.classList.toggle("done", i < claimed);
+      d.classList.toggle("now", !s.checkin_done && i === day - 1);
     });
     $("checkinfo").textContent = s.checkin_done ? "Done for today ✓" : "Today: +" + s.checkin_points;
     $("checkin").disabled = s.checkin_done;
