@@ -195,6 +195,62 @@
   .lr.me{background:rgba(70,199,168,.18);border-color:var(--mint);border-radius:14px;box-shadow:0 0 12px rgba(70,199,168,.3)}
   .zone{display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--mint);margin:4px 0}
   .zone:before,.zone:after{content:"";flex:1;border-top:1px dashed rgba(70,199,168,.5)}
+  /* tasks and friends layout */
+  .sec{align-self:flex-start;margin:8px 4px 0}
+  .hero{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:14px;text-align:left;padding:18px;border-radius:20px;border:1px solid var(--gold);
+        background:radial-gradient(90% 120% at 0 0,rgba(184,146,63,.38),transparent 65%),linear-gradient(165deg,#122150,#09122a);box-shadow:0 12px 28px rgba(0,0,0,.4),0 0 22px rgba(184,146,63,.18)}
+  .gift{width:74px;height:74px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+  .hinfo{flex:1}
+  .hero .left{margin-top:4px;font-size:36px;font-weight:700;color:var(--gold2);line-height:1.1;font-variant-numeric:tabular-nums}
+  .hero .left small{font-size:12px;color:var(--muted);letter-spacing:1px}
+  .steps6{width:100%;display:flex;gap:5px}
+  .steps6 i{flex:1;height:7px;border-radius:7px;background:rgba(255,255,255,.09)}
+  .steps6 i.on{background:linear-gradient(90deg,#23907a,#52d3b3);box-shadow:0 0 8px rgba(70,199,168,.6)}
+  .hero>.muted{width:100%;margin-top:-6px;font-size:11px}
+  .list{display:flex;flex-direction:column;gap:11px;width:100%}
+  .b-tg{--b:#2ba9e8}.b-x{--b:#aab4cc}.b-ton{--b:#1d9bf0}.b-inv{--b:#46c7a8}
+  .trow{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px;padding:13px 12px;border-radius:18px;text-align:left;
+        border:1px solid color-mix(in srgb,var(--b) 42%,transparent);
+        background:radial-gradient(70% 140% at 0 50%,color-mix(in srgb,var(--b) 22%,transparent),transparent 70%),linear-gradient(165deg,#0e1a3b,#09122a);box-shadow:0 8px 18px rgba(0,0,0,.32)}
+  .trow .ic,.trow.done .ic{width:50px;height:50px;border-radius:15px;border:0;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 5px 12px rgba(0,0,0,.4)}
+  .trow .ic.brand-tg,.trow.done .ic.brand-tg{background:linear-gradient(145deg,#41bdf5,#1b86c4)}
+  .trow .ic.brand-ton,.trow.done .ic.brand-ton{background:linear-gradient(145deg,#2aa8ff,#0a72b8)}
+  .trow .ic.brand-xx,.trow.done .ic.brand-xx{background:linear-gradient(145deg,#2b2f3a,#000)}
+  .trow .ic:not([class*=brand]){background:linear-gradient(145deg,#52d3b3,#1f8d77)}
+  .trow .ic .bi{width:27px;height:27px;background:#fff}
+  .trow .ic svg{width:25px;height:25px}
+  .trow .info{flex:1;min-width:0}
+  .trow strong{font-size:14px;line-height:1.3}
+  .trow .info>span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+  .trow .reward{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:3px 10px 3px 4px;border:0;border-radius:20px;background:rgba(5,10,28,.7);font-size:12px;font-weight:700;color:var(--gold2)}
+  .trow .reward:before{content:"★";width:17px;height:17px;border-radius:50%;font-size:10px;line-height:17px;text-align:center;color:#3d2c08;background:radial-gradient(circle at 35% 30%,#ffe9a8,#d1ad5c 55%,#8a6a26)}
+  .trow .act button{width:auto;min-width:70px;padding:10px 14px;border:0;border-radius:12px;font-size:13px;font-weight:700;color:#0a1330;background:linear-gradient(135deg,#a98438,#f0d58c 50%,#b08c3c);box-shadow:0 4px 10px rgba(184,146,63,.35)}
+  .trow .act .claimb{background:linear-gradient(135deg,#1f8d77,#63e0c0 50%,#23907a);color:#041b17}
+  .trow .act button:disabled{background:rgba(255,255,255,.08);color:var(--muted);box-shadow:none}
+  .trow:not(.opened) .claimb,.trow.opened .gob:not(:only-child){display:none}
+  .trow>.muted{width:100%;font-size:11px;margin-top:8px}
+  .trow>.muted:empty{display:none}
+  .xform{display:none;width:100%;margin-top:12px}
+  .trow.expand .xform{display:block}
+  .xform .ghost{padding:12px}
+  .xrow{display:flex;gap:8px;margin:8px 0}
+  .xrow input{flex:2;margin:0;min-width:0}
+  .xrow button{flex:1}
+  .trow.done{order:9;--b:#46c7a8}
+  .trow.done .act,.trow.done .xform,.trow.done>.muted{display:none}
+  .trow.done:after{content:"✓";width:34px;height:34px;border-radius:50%;background:var(--mint);color:#041b17;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .trow.done .reward{background:rgba(5,10,28,.7);color:var(--mint)}
+  .actions{display:flex;gap:8px}
+  .actions button{flex:1;padding:14px 6px}
+  .perks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+  .perks div{border-radius:14px;border:1px solid rgba(184,146,63,.45);background:linear-gradient(165deg,#0e1a3b,#09122a);padding:13px 6px}
+  .perks b{display:block;font-size:19px;font-weight:600;color:var(--gold2)}
+  .perks span{display:block;margin-top:4px;font-size:11px;line-height:1.4;color:var(--muted)}
+  #flist{width:100%;display:flex;flex-direction:column;gap:7px}
+  .empty{border:1px dashed var(--line);border-radius:14px;padding:18px}
+  .friend,.friend+.friend{border:1px solid var(--line);border-radius:14px;background:linear-gradient(165deg,#0e1a3b,#09122a);padding:9px 12px}
+  .friend small{border:1px solid var(--line);border-radius:20px;padding:4px 9px}
+  .friend small.on{border-color:rgba(70,199,168,.5);background:rgba(70,199,168,.12)}
 </style>
 </head>
 <body>
@@ -284,45 +340,52 @@
   </section>
 
   <section id="tasks">
-    <h2>Earn more</h2>
-    <div class="card progress">
-      <div class="goal"><span class="label">Tasks completed</span><b id="tcount">0 / 6</b></div>
-      <div class="bar"><i id="tbar"></i></div>
+    <div class="hero">
+      <svg class="gift" viewBox="0 0 64 64"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".55" stop-color="#d1ad5c"/><stop offset="1" stop-color="#8a6a26"/></linearGradient></defs>
+        <rect x="9" y="28" width="46" height="30" rx="5" fill="url(#gg)"/><rect x="5" y="18" width="54" height="13" rx="4" fill="url(#gg)"/>
+        <rect x="27" y="18" width="10" height="40" fill="#23907a"/><path d="M32 18C26 4 10 6 16 15c3 4 16 3 16 3s13 1 16-3C54 6 38 4 32 18z" fill="#46c7a8"/></svg>
+      <div class="hinfo"><span class="label">Waiting for you</span><div class="left">+<span id="tleft">0</span> <small>PTS</small></div></div>
+      <div class="steps6" id="tring"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <span class="muted" id="tcount">0 / 6</span>
     </div>
-
-    <div class="card task" id="t-rtg">
-      <div class="head"><i class="ic brand-tg"><i class="bi tg"></i></i><div><strong>React on Telegram</strong><span class="muted">New channel post</span></div><b class="reward">+250</b></div>
-      <div class="row"><button id="open-tg" class="ghost" disabled><i class="bi tg"></i>Open post</button><button id="got-tg" disabled>Claim</button></div>
-      <div class="muted" id="msg-tg"></div>
+    <div class="label sec">New posts</div>
+    <div class="list">
+      <div class="task trow b-tg" id="t-rtg">
+        <i class="ic brand-tg"><i class="bi tg"></i></i><div class="info"><strong>React on Telegram</strong><span>New channel post</span><b class="reward">+250 PTS</b></div>
+        <div class="act"><button id="open-tg" class="gob" disabled>Go</button><button id="got-tg" class="claimb" disabled>Claim</button></div>
+        <div class="muted" id="msg-tg"></div>
+      </div>
+      <div class="task trow b-x" id="t-rx">
+        <i class="ic brand-xx"><i class="bi xx"></i></i><div class="info"><strong>Check out our new post on X</strong><span>Open it, then claim</span><b class="reward">+250 PTS</b></div>
+        <div class="act"><button id="open-x" class="gob" disabled>Go</button><button id="got-x" class="claimb" disabled>Claim</button></div>
+        <div class="muted" id="msg-x"></div>
+      </div>
     </div>
-
-    <div class="card task" id="t-rx">
-      <div class="head"><i class="ic brand-xx"><i class="bi xx"></i></i><div><strong>Check out our new post on X</strong><span class="muted">Open it, then claim</span></div><b class="reward">+250</b></div>
-      <div class="row"><button id="open-x" class="ghost" disabled><i class="bi xx"></i>Open post</button><button id="got-x" disabled>Claim</button></div>
-      <div class="muted" id="msg-x"></div>
-    </div>
-
-    <div class="card task" id="t-channel">
-      <div class="head"><i class="ic brand-tg"><i class="bi tg"></i></i><div><strong>Join our channel</strong><span class="muted">News and updates</span></div><b class="reward">+150</b></div>
-      <div class="row"><button id="join" class="ghost" disabled><i class="bi tg"></i>Open channel</button><button id="claim" disabled>Check &amp; claim</button></div>
-      <div class="muted" id="taskmsg"></div>
-    </div>
-
-    <div class="card task" id="t-x">
-      <div class="head"><i class="ic brand-xx"><i class="bi xx"></i></i><div><strong>MineX on X</strong><span class="muted">1000 follow + 300 username</span></div><b class="reward">+1300</b></div>
-      <div class="row"><button id="xfollow" class="ghost"><i class="bi xx"></i>Follow @MineXApp</button></div>
-      <div class="row"><input id="xname" placeholder="Your @username" maxlength="16" autocapitalize="off" autocorrect="off"><button id="xbtn" disabled>Save</button></div>
-      <div class="muted" id="xmsg"></div>
-    </div>
-
-    <div class="card task" id="t-wallet">
-      <div class="head"><i class="ic brand-ton"><i class="bi ton"></i></i><div><strong>Connect TON wallet</strong><span class="muted">One time, ready for launch</span></div><b class="reward">+5000</b></div>
-      <div class="row"><button class="ghost" data-go="wallet">Open wallet</button></div>
-    </div>
-
-    <div class="card task" id="t-invite">
-      <div class="head"><i class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 2.5-6 6-6s6 2 6 6M18 8v6M15 11h6"/></svg></i><div><strong>Invite your first friend</strong><span class="muted">Faster mining + 5% of claims</span></div><b class="reward">+5/h</b></div>
-      <div class="row"><button class="ghost" data-go="friends">Invite now</button></div>
+    <div class="label sec">Bonuses</div>
+    <div class="list">
+      <div class="task trow b-ton" id="t-wallet">
+        <i class="ic brand-ton"><i class="bi ton"></i></i><div class="info"><strong>Connect TON wallet</strong><span>Ready for token launch</span><b class="reward">+5,000 PTS</b></div>
+        <div class="act"><button class="gob" data-go="wallet">Go</button></div>
+      </div>
+      <div class="task trow b-x" id="t-x">
+        <i class="ic brand-xx"><i class="bi xx"></i></i><div class="info"><strong>MineX on X</strong><span>Follow and add your username</span><b class="reward">+1,300 PTS</b></div>
+        <div class="act"><button id="xopen" class="gob">Go</button></div>
+        <div class="xform">
+          <button id="xfollow" class="ghost">1. Follow @MineXApp</button>
+          <div class="xrow"><input id="xname" placeholder="2. Your @username" maxlength="16" autocapitalize="off" autocorrect="off"><button id="xbtn" disabled>Save</button></div>
+          <div class="muted">+1000 follow, +300 username</div>
+        </div>
+        <div class="muted" id="xmsg"></div>
+      </div>
+      <div class="task trow b-tg" id="t-channel">
+        <i class="ic brand-tg"><i class="bi tg"></i></i><div class="info"><strong>Join our channel</strong><span>News and updates</span><b class="reward">+150 PTS</b></div>
+        <div class="act"><button id="join" class="gob" disabled>Go</button><button id="claim" class="claimb" disabled>Check</button></div>
+        <div class="muted" id="taskmsg"></div>
+      </div>
+      <div class="task trow b-inv" id="t-invite">
+        <i class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 2.5-6 6-6s6 2 6 6M18 8v6M15 11h6"/></svg></i><div class="info"><strong>Invite your first friend</strong><span>Mine faster together</span><b class="reward">+5 PTS / hour</b></div>
+        <div class="act"><button class="gob" data-go="friends">Go</button></div>
+      </div>
     </div>
   </section>
 
@@ -355,22 +418,23 @@
   </section>
 
   <section id="friends">
-    <h2>Invite friends</h2>
-    <div class="muted">Grow the MineX community with your personal link.</div>
-    <div class="card"><div class="label">Invited friends</div><div class="big" id="count">0</div></div>
-    <button id="invite">Invite a friend</button>
-    <button id="copy" class="ghost">Copy my link</button>
-    <div class="card">
-      <div class="label" style="text-align:left">Your friends</div>
-      <div id="flist"><div class="muted">No friends yet</div></div>
+    <div class="card spincard">
+      <div class="goal"><span class="label">Your crew</span><span class="tag">Up to 20 speed boosts</span></div>
+      <h2 style="margin-top:14px">Invite friends</h2>
+      <div class="muted">Mine faster together</div>
+      <div class="stats" style="margin:14px 0">
+        <div><span class="label">Friends</span><b id="count">0</b></div>
+        <div><span class="label">Earned PTS</span><b id="earned">0.00</b></div>
+      </div>
+      <div class="actions"><button id="invite">Invite a friend</button><button id="copy" class="ghost">Copy my link</button></div>
     </div>
-    <ul class="card steps">
-      <li>Share your personal link</li>
-      <li>Your friend opens the bot with it</li>
-      <li>When they start mining you get +5 / hour (up to 20 friends)</li>
-      <li>You also get 5% of what they claim</li>
-    </ul>
-    <div class="muted">Earned from friends: <span id="earned">0.00</span> PTS</div>
+    <div class="perks">
+      <div><b>+5/h</b><span>per mining friend</span></div>
+      <div><b>5%</b><span>of their claims</span></div>
+      <div><b>+300</b><span>gift for your friend</span></div>
+    </div>
+    <div class="label sec">Your friends</div>
+    <div id="flist"><div class="muted empty">No friends yet. Share your link to start your crew.</div></div>
   </section>
 
   <section id="wallet">
@@ -445,7 +509,7 @@ async function call(action, extra = {}) {
     channel = s.channel || "";
     $("join").disabled = !channel;
     $("claim").disabled = !channel || s.task_done;
-    $("claim").textContent = s.task_done ? "Completed ✓" : "Check & claim";
+    $("claim").textContent = s.task_done ? "Done" : "Check";
     $("taskmsg").textContent = s.task_error || (channel ? "" : "Task coming soon");
         loaded = true;
     state = s;
@@ -463,11 +527,14 @@ async function call(action, extra = {}) {
     $("t-rtg").classList.toggle("done", done.rtg);
     $("t-rx").classList.toggle("done", done.rx);
     const n = Object.values(done).filter(Boolean).length;
-    $("tcount").textContent = n + " / 6";
-    $("tbar").style.width = n / 6 * 100 + "%";
+    $("tcount").textContent = n + " of 6 completed";
+    document.querySelectorAll("#tring i").forEach((d, i) => d.className = i < n ? "on" : "");
     // Red counter: tasks that can be done now and are not finished yet
     const open = Object.entries(done).filter(([k, v]) => !v &&
       (k === "rtg" ? posts.tg : k === "rx" ? posts.x : k === "channel" ? channel : true)).length;
+    const REWARD = { rtg: 250, rx: 250, channel: 150, x: 1300, wallet: 5000 };
+    $("tleft").textContent = Object.entries(done).reduce((sum, [k, v]) =>
+      sum + (!v && (k === "rtg" ? posts.tg : k === "rx" ? posts.x : k === "channel" ? channel : true) ? REWARD[k] || 0 : 0), 0).toLocaleString("en-US");
     $("tbadge").textContent = open;
     $("tbadge").hidden = !open;
     renderFriends(s.friend_list || []);
@@ -584,7 +651,7 @@ $("start").onclick = () => {
   tg.HapticFeedback?.impactOccurred("medium");
   call(!loaded ? "me" : startedAt ? "claim" : "start");
 };
-$("join").onclick = () => tg.openTelegramLink("https://t.me/" + channel.replace("@", ""));
+$("join").onclick = () => $("t-channel").classList.add("opened") || tg.openTelegramLink("https://t.me/" + channel.replace("@", ""));
 $("claim").onclick = () => { $("claim").disabled = true; call("claim_task"); };
 $("invite").onclick = () => {
   if (link) tg.openTelegramLink("https://t.me/share/url?url=" + encodeURIComponent(link) + "&text=" + encodeURIComponent("Join me on MineX"));
@@ -690,8 +757,9 @@ function renderPosts() {
     const p = posts[k];
     const wait = p && openedAt[p.id] ? Math.ceil((openedAt[p.id] + 10000 - Date.now()) / 1000) : null;
     $("open-" + k).disabled = !p;
+    $("t-r" + k).classList.toggle("opened", wait !== null);
     $("got-" + k).disabled = !p || p.done || wait === null || wait > 0;
-    $("got-" + k).textContent = p?.done ? "Completed ✓" : wait > 0 ? "Claim in " + wait + "s" : "Claim";
+    $("got-" + k).textContent = wait > 0 ? wait + "s" : "Claim";
     $("msg-" + k).textContent = p ? "" : "New post coming soon";
   }
 }
@@ -709,6 +777,7 @@ for (const k of ["tg", "x"]) {
 }
 
 let followed = false;
+$("xopen").onclick = () => $("t-x").classList.toggle("expand");
 $("xfollow").onclick = () => { followed = true; $("xmsg").textContent = ""; tg.openLink("https://x.com/MineXApp"); };
 $("xbtn").onclick = () => {
   if (!$("xname").value.trim()) return;
