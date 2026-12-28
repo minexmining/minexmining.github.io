@@ -330,6 +330,26 @@
   .tag b{color:inherit}
   .freespin{margin-top:12px;padding:12px;border-radius:14px;border:1px dashed var(--gold);font-size:13px;background:rgba(184,146,63,.12)}
   .freespin b{color:var(--gold2)}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+  .duo .mini{padding:14px 12px;display:flex;flex-direction:column;align-items:center;text-align:center}
+  .mini .label{font-size:9.5px;white-space:nowrap}
+  .mini .mv{font-size:28px;font-weight:700;color:var(--gold2);margin-top:8px}
+  .mini .ms{font-size:11px;color:var(--muted)}
+  .mini .adbar,.week{display:flex;gap:3px;margin:10px 0 12px;width:100%}
+  .week{gap:4px}
+  .week i{flex:1;height:7px;border-radius:7px;background:rgba(255,255,255,.09)}
+  .week i.on{background:#46c7a8}.week i.now{background:var(--gold2)}
+  .mini button{width:100%;margin:auto 0 0;padding:10px 0;font-size:13px}
+  .boost .bx{border:1px solid var(--line);background:rgba(8,17,43,.7);border-radius:14px;padding:12px;margin:12px 0}
+  .bh{display:flex;align-items:center;gap:10px;text-align:left}
+  .bh>i{font-style:normal;font-size:22px}
+  .bh div{flex:1;min-width:0}.bh strong{display:block;font-size:14px}
+  .bh span{font-size:11px;color:var(--muted)}.bh em{font-style:normal;color:var(--text);font-weight:600}
+  .bh>b{color:var(--gold2);font-size:16px}
+  .bb{display:grid;grid-template-columns:1fr 1.3fr;gap:8px;margin-top:10px}
+  .bb button{width:100%;margin:0;padding:9px 0;font-size:12px}
+  .boost button.ghost{background:transparent;border:1px solid rgba(184,146,63,.5);color:var(--gold2);box-shadow:none}
+  .bmsg{margin-top:8px}.bmsg:empty{display:none}
 </style>
 </head>
 <body>
@@ -379,32 +399,37 @@
       <div class="muted" id="msg"></div>
     </div>
 
-    <div class="card spincard">
-      <div class="goal"><span class="label">Watch &amp; earn</span><span class="tag" id="adcount">0 / 10 today</span></div>
-      <div class="screen" id="screen">
-        <span class="coin">+100</span>
-        <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-        <span class="muted">Watch to the end to collect</span>
+    <div class="duo">
+      <div class="card mini">
+        <span class="label">Watch &amp; earn</span>
+        <div class="mv">+100</div>
+        <div class="ms">per ad · <span id="adcount">0/10 today</span></div>
+        <div class="adbar" id="adbar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <button id="watch" disabled>Watch ad</button>
+        <div class="muted" id="admsg"></div>
       </div>
-      <div class="adsum"><span class="label">Earned today</span><b><span id="adsum">0</span> <small>/ 1,000 PTS</small></b></div>
-      <div class="adbar" id="adbar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <button id="watch" disabled>Watch ad</button>
-      <div class="muted" id="admsg"></div>
+      <div class="card mini">
+        <span class="label">Daily check-in</span>
+        <div class="mv" id="ciamount">+200</div>
+        <div class="ms" id="checkinfo">Day 1 of 7</div>
+        <div class="week"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <button id="checkin" disabled>Claim</button>
+      </div>
     </div>
 
-    <div class="card spincard">
-      <div class="goal"><span class="label">Daily check-in</span><span class="tag">7-day streak</span></div>
-      <div class="days">
-        <div>Day 1<u></u><b>200</b></div>
-        <div>Day 2<u></u><b>400</b></div>
-        <div>Day 3<u></u><b>600</b></div>
-        <div>Day 4<u></u><b>800</b></div>
-        <div>Day 5<u></u><b>1000</b></div>
-        <div>Day 6<u></u><b>1200</b></div>
-        <div class="big7">Day 7<u></u><b>1400</b></div>
+    <div class="card boost">
+      <div class="goal"><span class="label">Daily boosts</span><span class="tag">Up to +700 / day</span></div>
+      <div class="bx" id="bx-name_tag">
+        <div class="bh"><i>🏷️</i><div><strong>Name tag</strong><span>Add <em>⛏️MineX</em> to your Telegram name</span></div><b>+300</b></div>
+        <div class="bb"><button class="ghost" id="tagcopy">Copy tag</button><button class="bclaim" data-kind="name_tag" disabled>Check &amp; claim</button></div>
+        <div class="muted bmsg"></div>
       </div>
-      <div class="muted" id="checkinfo" style="margin-bottom:10px"></div>
-      <button id="checkin" disabled>Claim</button>
+      <div class="bx" id="bx-bio_link">
+        <div class="bh"><i>🔗</i><div><strong>Bio link</strong><span>Put your invite link in your bio</span></div><b>+400</b></div>
+        <div class="bb"><button class="ghost" id="biocopy">Copy link</button><button class="bclaim" data-kind="bio_link" disabled>Check &amp; claim</button></div>
+        <div class="muted bmsg"></div>
+      </div>
+      <div class="muted">Keep it on and claim again every day</div>
     </div>
 
     <div class="card spincard">
@@ -700,12 +725,12 @@ async function call(action, extra = {}) {
     $("cap").textContent = rate * 6;
     const day = s.checkin_points / 200;
     const claimed = s.checkin_done ? day : day - 1;
-    document.querySelectorAll(".days div").forEach((d, i) => {
-      d.classList.toggle("done", i < claimed);
-      d.classList.toggle("now", !s.checkin_done && i === day - 1);
-    });
-    $("checkinfo").textContent = s.checkin_done ? "Done for today ✓" : "Today: +" + s.checkin_points;
+    document.querySelectorAll(".week i").forEach((d, i) => d.className = i < claimed ? "on" : !s.checkin_done && i === day - 1 ? "now" : "");
+    $("ciamount").textContent = "+" + Number(s.checkin_points).toLocaleString("en-US");
+    $("checkinfo").textContent = "Day " + day + " of 7";
     $("checkin").disabled = s.checkin_done;
+    $("checkin").textContent = s.checkin_done ? "Claimed ✓" : "Claim";
+    renderBoosts();
     if (!spinning) {
       const free = s.spin != null ? Number(s.free_spins || 0) : 0;
       const won = s.spin != null ? s.spin_last ?? s.spin : null;
@@ -954,15 +979,13 @@ let ads = null;
 let adBusy = false;
 function renderAds() {
   const n = Math.min(10, Number(state?.ads_today || 0));
-  $("adcount").textContent = n + " / 10 today";
-  $("adsum").textContent = (n * 100).toLocaleString("en-US");
+  $("adcount").textContent = n + "/10 today";
   document.querySelectorAll("#adbar i").forEach((d, i) => d.className = i < n ? "on" : "");
   if (adBusy) return;
   $("watch").disabled = !loaded || n >= 10;
-  $("watch").textContent = n >= 10 ? "Come back tomorrow" : "Watch ad";
+  $("watch").textContent = n >= 10 ? "Tomorrow" : "▶ Watch";
 }
 setInterval(renderAds, 500);
-$("screen").onclick = () => { if (!$("watch").disabled) $("watch").click(); };
 $("watch").onclick = async () => {
   if (!window.Adsgram) { $("admsg").textContent = "Ads are not available right now"; return; }
   adBusy = true;
@@ -972,7 +995,7 @@ $("watch").onclick = async () => {
   try {
     ads ??= window.Adsgram.init({ blockId: AD_BLOCK });
     await ads.show();
-    $("watch").textContent = "Adding your points…";
+    $("watch").textContent = "Adding…";
     for (let i = 0; i < 5 && Number(state?.ads_today || 0) <= before; i++) {
       await new Promise((done) => setTimeout(done, 2000));
       await call("me");
@@ -986,6 +1009,48 @@ $("watch").onclick = async () => {
   adBusy = false;
   renderAds();
 };
+
+// Daily boosts: the server reads the user's name and bio from Telegram before paying
+const BOOST_API = API.replace("minex-api", "minex-boost");
+let boosting = false;
+function renderBoosts() {
+  document.querySelectorAll(".bclaim").forEach((b) => {
+    const done = (state?.boosts || []).includes(b.dataset.kind);
+    if (boosting) return;
+    b.disabled = !loaded || done;
+    b.textContent = done ? "Claimed today ✓" : "Check & claim";
+    if (done) b.closest(".bx").querySelector(".bmsg").textContent = "";
+  });
+}
+document.querySelectorAll(".bclaim").forEach((b) => b.onclick = async () => {
+  const msg = b.closest(".bx").querySelector(".bmsg");
+  boosting = true;
+  b.disabled = true;
+  b.textContent = "Checking…";
+  msg.textContent = "";
+  try {
+    const res = await fetch(BOOST_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Init-Data": tg.initData },
+      body: JSON.stringify({ kind: b.dataset.kind }),
+    });
+    if (!res.ok) throw new Error(res.status);
+    const r = await res.json();
+    if (r.ok) { tg.HapticFeedback?.notificationOccurred("success"); await call("me"); }
+    else msg.textContent = r.message;
+  } catch {
+    msg.textContent = "Could not check, try again later";
+  }
+  boosting = false;
+  renderBoosts();
+});
+async function copyText(button, text) {
+  try { await navigator.clipboard.writeText(text); button.textContent = "Copied ✓"; }
+  catch { button.closest(".bx").querySelector(".bmsg").textContent = text; }
+}
+$("tagcopy").onclick = () => copyText($("tagcopy"), "⛏️MineX");
+// without https:// the link fits Telegram's 70-character bio
+$("biocopy").onclick = () => { if (link) copyText($("biocopy"), link.replace("https://", "")); };
 
 let followed = false;
 $("xopen").onclick = () => $("t-x").classList.toggle("expand");
