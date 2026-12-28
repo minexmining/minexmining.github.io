@@ -322,6 +322,14 @@
   .pp-line{height:7px;border-radius:7px;background:rgba(255,255,255,.09)}
   .pp-line i{display:block;height:100%;width:0;border-radius:7px;background:linear-gradient(90deg,#1b86c4,#63d0ff);box-shadow:0 0 8px rgba(65,189,245,.6)}
   .pp-scale{display:flex;justify-content:space-between;margin-top:6px;font-size:10px;color:var(--muted)}
+  /* friend rewards */
+  .goals>.muted{margin-top:10px;font-size:12px}
+  .goals .adbar{margin:10px 0 4px}
+  .goals .adbar i{overflow:hidden}
+  .goals .adbar s{display:block;height:100%;width:0;background:linear-gradient(90deg,#23907a,#52d3b3)}
+  .tag b{color:inherit}
+  .freespin{margin-top:12px;padding:12px;border-radius:14px;border:1px dashed var(--gold);font-size:13px;background:rgba(184,146,63,.12)}
+  .freespin b{color:var(--gold2)}
 </style>
 </head>
 <body>
@@ -526,6 +534,17 @@
       <div><b>5%</b><span>of their claims</span></div>
       <div><b>+300</b><span>gift for your friend</span></div>
     </div>
+    <div class="card spincard goals">
+      <div class="goal"><span class="label">Friend rewards</span><span class="tag"><b id="qcount">0</b> qualified</span></div>
+      <div class="muted" id="qnext">Invite friends to unlock rewards</div>
+      <div class="adbar"><i style="display:block"><s id="qfill"></s></i></div>
+      <div class="cond" id="g1"><u></u><div><strong>1 friend</strong></div><b>+1,000</b></div>
+      <div class="cond" id="g3"><u></u><div><strong>3 friends</strong></div><b>+3,000</b></div>
+      <div class="cond" id="g5"><u></u><div><strong>5 friends</strong></div><b>+6,000</b></div>
+      <div class="cond" id="g10"><u></u><div><strong>10 friends</strong></div><b>+15,000</b></div>
+      <div class="freespin">🎡 Every qualified friend = <b>1 free spin</b></div>
+      <div class="muted">Qualified: connected a wallet and finished 4 tasks (channel, X, posts)</div>
+    </div>
     <div class="label sec">Your friends</div>
     <div id="flist"><div class="muted empty">No friends yet. Share your link to start your crew.</div></div>
   </section>
@@ -654,6 +673,12 @@ async function call(action, extra = {}) {
     $("tbadge").textContent = open;
     $("tbadge").hidden = !open;
     renderFriends(s.friend_list || []);
+    const q = Number(s.qualified || 0);
+    const next = [1, 3, 5, 10].find((n) => q < n);
+    $("qcount").textContent = q;
+    $("qnext").textContent = next ? (next - q) + " more for your next reward" : "All rewards unlocked 🎉";
+    $("qfill").style.width = Math.min(100, q * 10) + "%";
+    for (const n of [1, 3, 5, 10]) $("g" + n).classList.toggle("ok", q >= n);
     if (s.league) {
       if (!league) shown = s.league.level;
       league = s.league;
@@ -691,10 +716,12 @@ async function call(action, extra = {}) {
     $("checkinfo").textContent = s.checkin_done ? "Done for today ✓" : "Today: +" + s.checkin_points;
     $("checkin").disabled = s.checkin_done;
     if (!spinning) {
-      spinNext = s.spin_next ? Date.parse(s.spin_next) : 0;
-      $("spin").disabled = s.spin != null;
-      $("spin").textContent = s.spin != null ? "Come back soon" : "Spin for free";
-      $("spinwon").textContent = s.spin != null ? "You won " + s.spin + " points 🎉" : "Win up to 500 points";
+      const free = s.spin != null ? Number(s.free_spins || 0) : 0;
+      const won = s.spin != null ? s.spin_last ?? s.spin : null;
+      spinNext = s.spin_next && !free ? Date.parse(s.spin_next) : 0;
+      $("spin").disabled = s.spin != null && !free;
+      $("spin").textContent = free ? "Use friend spin (" + free + ")" : s.spin != null ? "Come back soon" : "Spin for free";
+      $("spinwon").textContent = won != null ? "You won " + won + " points 🎉" : "Win up to 500 points";
     }
     tick();
     $("msg").textContent = "";
@@ -719,8 +746,13 @@ function renderFriends(list) {
     const name = document.createElement("span");
     name.textContent = f.name;
     const status = document.createElement("small");
-    status.textContent = f.mining ? "Mining" : "Not started";
-    if (f.mining) status.className = "on";
+    // show what a friend still has to do to qualify
+    const need = [];
+    if (!f.wallet) need.push("wallet");
+    const left = 4 - Number(f.tasks || 0);
+    if (left > 0) need.push(left + (left > 1 ? " tasks" : " task"));
+    status.textContent = f.tasks === undefined ? (f.mining ? "Mining" : "Not started") : need.length ? "Needs " + need.join(" + ") : "Qualified ✓";
+    if (!need.length) status.className = "on";
     row.append(avatar, name, status);
     return row;
   });
@@ -787,7 +819,7 @@ $("start").onclick = () => {
 $("join").onclick = () => $("t-channel").classList.add("opened") || tg.openTelegramLink("https://t.me/" + channel.replace("@", ""));
 $("claim").onclick = () => { $("claim").disabled = true; call("claim_task"); };
 $("invite").onclick = () => {
-  if (link) tg.openTelegramLink("https://t.me/share/url?url=" + encodeURIComponent(link) + "&text=" + encodeURIComponent("Join me on MineX"));
+  if (link) tg.openTelegramLink("https://t.me/share/url?url=" + encodeURIComponent(link) + "&text=" + encodeURIComponent("⛏ Join me on MineX! Mine points, spin every 3 hours and get a 300-point welcome gift 🎁"));
 };
 $("copy").onclick = async () => {
   if (!link) return;
@@ -871,7 +903,7 @@ $("spin").onclick = async () => {
   $("spin").disabled = true;
   state = null;
   await call("spin");
-  const i = PRIZES.indexOf(Number(state?.spin));
+  const i = PRIZES.indexOf(Number(state?.spin_last ?? state?.spin));
   if (i >= 0) {
     turns += 5;
     $("wheel").style.transform = "rotate(" + (turns * 360 - (i * 72 + 36)) + "deg)";
