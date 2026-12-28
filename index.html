@@ -293,6 +293,18 @@
   .wrow.done b{color:var(--mint)}
   .wrow em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:4px 10px}
   #walletmsg:empty{display:none}
+  /* airdrop conditions */
+  .air .adbar{margin:14px 0 8px}
+  .cond{display:flex;align-items:center;gap:12px;padding:11px 0;text-align:left;border-bottom:1px solid var(--line)}
+  .cond u{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);text-decoration:none;text-align:center;font-size:13px;font-weight:700;line-height:20px}
+  .cond div{flex:1}
+  .cond strong{display:block;font-size:14px}
+  .cond span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+  .cond b{font-size:12px;color:var(--gold2);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .cond.ok u{border-color:var(--mint);background:var(--mint);color:#041b17}
+  .cond.ok u:before{content:"✓"}
+  .cond.ok b{color:var(--mint)}
+  .air>.muted{margin-top:10px;font-size:11px}
 </style>
 </head>
 <body>
@@ -505,6 +517,16 @@
     </div>
     <button id="connect"><i class="bi ton"></i>Connect TON Wallet</button>
     <div class="muted" id="walletmsg"></div>
+    <div class="card spincard air">
+      <div class="goal"><span class="label">Airdrop eligibility</span><span class="tag" id="airn">0 / 5</span></div>
+      <div class="adbar" id="airbar"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="cond" id="c-days"><u></u><div><strong>Active days</strong><span>Mine, spin, check in or do tasks</span></div><b id="v-days">—</b></div>
+      <div class="cond" id="c-points"><u></u><div><strong>Points</strong><span>Reach 25,000</span></div><b id="v-points">—</b></div>
+      <div class="cond" id="c-wallet"><u></u><div><strong>TON wallet</strong><span>One wallet per account</span></div><b id="v-wallet">—</b></div>
+      <div class="cond" id="c-channel"><u></u><div><strong>Channel member</strong><span>Complete the channel task</span></div><b id="v-channel">—</b></div>
+      <div class="cond" id="c-friends"><u></u><div><strong>Active friends</strong><span>Each with a wallet and 4 tasks: channel, X, posts</span></div><b id="v-friends">—</b></div>
+      <div class="muted">All conditions are checked again at the snapshot.</div>
+    </div>
     <div class="wrow" id="wbonus"><u>★</u><div><strong>Connection bonus</strong><span>One time, when you connect</span></div><b id="wbonusv">+5,000</b></div>
     <div class="wrow"><u>🔒</u><div><strong>Stay safe</strong><span>MineX never asks for your 24-word recovery phrase</span></div></div>
     <div class="wrow"><u>⏳</u><div><strong>Withdrawals</strong><span>Not open yet</span></div><em>Soon</em></div>
@@ -610,6 +632,19 @@ async function call(action, extra = {}) {
     $("wstate").textContent = s.wallet ? "Connected ✓" : "Not connected";
     $("waddr").textContent = s.wallet ? s.wallet.slice(0, 8) + " •••• " + s.wallet.slice(-6) : "•••• •••• •••• ••••";
     $("wbonus").classList.toggle("done", !!s.wallet);
+    if (s.air) {
+      const a = s.air, num = (v) => Number(v).toLocaleString("en-US");
+      const rows = { days: [a.days, 10], points: [a.points, 25000], wallet: [a.wallet ? 1 : 0, 1], channel: [a.channel ? 1 : 0, 1], friends: [a.friends, 3] };
+      let met = 0;
+      for (const [k, [have, goal]] of Object.entries(rows)) {
+        const ok = Number(have) >= goal;
+        met += ok;
+        $("c-" + k).classList.toggle("ok", ok);
+        $("v-" + k).textContent = goal === 1 ? (ok ? "Done" : "To do") : num(Math.min(have, goal)) + " / " + num(goal);
+      }
+      $("airn").textContent = met === 5 ? "Eligible ✓" : met + " / 5";
+      document.querySelectorAll("#airbar i").forEach((d, i) => d.className = i < met ? "on" : "");
+    }
     $("wbonusv").textContent = s.wallet ? "Received ✓" : "+5,000";
     $("connect").lastChild.textContent = s.wallet ? "Change wallet" : "Connect TON Wallet";
     rate = s.rate;
