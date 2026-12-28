@@ -305,6 +305,23 @@
   .cond.ok u:before{content:"✓"}
   .cond.ok b{color:var(--mint)}
   .air>.muted{margin-top:10px;font-size:11px}
+  /* telegram passport */
+  .passport{width:100%;text-align:left;padding:18px;border-radius:22px;border:1px solid rgba(42,171,238,.55);
+            background:radial-gradient(80% 90% at 0 0,rgba(42,171,238,.32),transparent 65%),linear-gradient(150deg,#10214c,#081028 70%);box-shadow:0 14px 28px rgba(0,0,0,.4)}
+  .pp-top{display:flex;align-items:center;gap:12px}
+  .pp-top>div{flex:1}
+  .pp-top strong{display:block;font-size:18px;margin-top:3px}
+  .pp-logo{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#41bdf5,#1b86c4);box-shadow:0 5px 12px rgba(0,0,0,.4)}
+  .pp-logo .bi{width:28px;height:28px;margin:0;background:#fff}
+  .pp-badge{font-size:11px;padding:5px 10px;border-radius:20px;border:1px solid var(--line);color:var(--muted)}
+  .pp-badge b{font-weight:600}
+  .pp-badge.on{color:#3d2c08;border-color:transparent;background:linear-gradient(135deg,#ffe9a8,#d1ad5c)}
+  .pp-mid{display:flex;gap:10px;margin:16px 0}
+  .pp-mid div{flex:1;padding:11px 12px;border-radius:14px;background:rgba(5,10,28,.65);border:1px solid var(--line)}
+  .pp-mid b{display:block;margin-top:4px;font-size:24px;font-weight:700;color:var(--gold2);font-variant-numeric:tabular-nums}
+  .pp-line{height:7px;border-radius:7px;background:rgba(255,255,255,.09)}
+  .pp-line i{display:block;height:100%;width:0;border-radius:7px;background:linear-gradient(90deg,#1b86c4,#63d0ff);box-shadow:0 0 8px rgba(65,189,245,.6)}
+  .pp-scale{display:flex;justify-content:space-between;margin-top:6px;font-size:10px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -399,9 +416,18 @@
       <button id="spin" disabled>Spin for free</button>
     </div>
 
-    <div class="card">
-      <div class="item"><span><i class="bi tg"></i>On Telegram since</span><b id="p-age">—</b></div>
-      <div class="item"><span><i class="bi tg"></i>Telegram Premium</span><b id="p-premium">—</b></div>
+    <div class="passport">
+      <div class="pp-top">
+        <i class="pp-logo"><i class="bi tg"></i></i>
+        <div><span class="label">Telegram passport</span><strong id="p-rank">Member</strong></div>
+        <span class="pp-badge" id="pbadge">★ <b id="p-premium">—</b></span>
+      </div>
+      <div class="pp-mid">
+        <div><span class="label">Joined about</span><b id="p-age">—</b></div>
+        <div><span class="label">Years on Telegram</span><b id="p-years">—</b></div>
+      </div>
+      <div class="pp-line"><i id="p-fill"></i></div>
+      <div class="pp-scale"><span>2013</span><span id="p-bonus">Estimated from your account ID</span><span>Today</span></div>
     </div>
     <div class="muted">Points will convert to MNX at token launch</div>
   </section>
@@ -597,8 +623,14 @@ async function call(action, extra = {}) {
     $("taskmsg").textContent = s.task_error || (channel ? "" : "Task coming soon");
         loaded = true;
     state = s;
-    $("p-age").textContent = "~" + s.age_year;
-    $("p-premium").textContent = s.premium ? "Active" : "Not active";
+    const nowYear = new Date().getFullYear();
+    const years = Math.max(0, nowYear - s.age_year);
+    $("p-age").textContent = s.age_year;
+    $("p-years").textContent = years < 1 ? "<1" : years + "+";
+    $("p-rank").textContent = years >= 8 ? "OG member" : years >= 5 ? "Veteran" : years >= 2 ? "Regular" : "Newcomer";
+    $("p-fill").style.width = Math.min(100, Math.max(6, (years / (nowYear - 2013)) * 100)) + "%";
+    $("p-premium").textContent = s.premium ? "Premium" : "Standard";
+    $("pbadge").classList.toggle("on", !!s.premium);
     $("xbtn").disabled = !!s.x_username;
     $("xname").disabled = !!s.x_username;
     if (s.x_username) { $("xname").value = "@" + s.x_username; $("xbtn").textContent = "Saved"; }
