@@ -450,18 +450,9 @@
       <span class="muted" id="tcount">0 / 6</span>
     </div>
     <div class="label sec">New posts</div>
-    <div class="list">
-      <div class="task trow b-tg" id="t-rtg">
-        <i class="ic brand-tg"><i class="bi tg"></i></i><div class="info"><strong>React on Telegram</strong><span>New channel post</span><b class="reward">+250 PTS</b></div>
-        <div class="act"><button id="open-tg" class="gob" disabled>Go</button><button id="got-tg" class="claimb" disabled>Claim</button></div>
-        <div class="muted" id="msg-tg"></div>
-      </div>
-      <div class="task trow b-x" id="t-rx">
-        <i class="ic brand-xx"><i class="bi xx"></i></i><div class="info"><strong>Check out our new post on X</strong><span>Open it, then claim</span><b class="reward">+250 PTS</b></div>
-        <div class="act"><button id="open-x" class="gob" disabled>Go</button><button id="got-x" class="claimb" disabled>Claim</button></div>
-        <div class="muted" id="msg-x"></div>
-      </div>
+    <div class="list" id="postlist">
     </div>
+    <div class="muted" id="noposts">New post coming soon</div>
     <div class="label sec">Bonuses</div>
     <div class="list">
       <div class="task trow b-ton" id="t-wallet">
@@ -656,20 +647,20 @@ async function call(action, extra = {}) {
     $("xmsg").textContent = s.x_error || "";
     const done = { channel: s.task_done, x: !!s.x_username, wallet: !!s.wallet, invite: s.friends > 0 };
     for (const [k, v] of Object.entries(done)) $("t-" + k).classList.toggle("done", !!v);
-    posts = s.posts || {};
+    posts = s.posts?.list || [];
     renderPosts();
-    for (const k of ["tg", "x"]) done["r" + k] = !!posts[k]?.done;
-    $("t-rtg").classList.toggle("done", done.rtg);
-    $("t-rx").classList.toggle("done", done.rx);
-    const n = Object.values(done).filter(Boolean).length;
-    $("tcount").textContent = n + " of 6 completed";
-    document.querySelectorAll("#tring i").forEach((d, i) => d.className = i < n ? "on" : "");
+    // all tasks: the four one-time ones plus every active post
+    const tasks = [
+      ...Object.entries(done).map(([k, v]) => ({ done: !!v, ready: k !== "channel" || !!channel, reward: { channel: 150, x: 1300, wallet: 5000 }[k] || 0 })),
+      ...posts.map((p) => ({ done: p.done, ready: true, reward: 250 })),
+    ];
+    const n = tasks.filter((t) => t.done).length;
+    $("tcount").textContent = n + " of " + tasks.length + " completed";
+    $("tring").innerHTML = tasks.map((t, i) => '<i class="' + (i < n ? "on" : "") + '"></i>').join("");
     // Red counter: tasks that can be done now and are not finished yet
-    const open = Object.entries(done).filter(([k, v]) => !v &&
-      (k === "rtg" ? posts.tg : k === "rx" ? posts.x : k === "channel" ? channel : true)).length;
-    const REWARD = { rtg: 250, rx: 250, channel: 150, x: 1300, wallet: 5000 };
-    $("tleft").textContent = Object.entries(done).reduce((sum, [k, v]) =>
-      sum + (!v && (k === "rtg" ? posts.tg : k === "rx" ? posts.x : k === "channel" ? channel : true) ? REWARD[k] || 0 : 0), 0).toLocaleString("en-US");
+    const waiting = tasks.filter((t) => !t.done && t.ready);
+    const open = waiting.length;
+    $("tleft").textContent = waiting.reduce((sum, t) => sum + t.reward, 0).toLocaleString("en-US");
     $("tbadge").textContent = open;
     $("tbadge").hidden = !open;
     renderFriends(s.friend_list || []);
@@ -915,31 +906,47 @@ $("spin").onclick = async () => {
 };
 
 // Post visits and reactions cannot be checked, so Claim opens a few seconds after the post
-let posts = {};
+let posts = [];
 const openedAt = {}; // post id -> time it was opened
-function renderPosts() {
-  for (const k of ["tg", "x"]) {
-    const p = posts[k];
-    const wait = p && openedAt[p.id] ? Math.ceil((openedAt[p.id] + 10000 - Date.now()) / 1000) : null;
-    $("open-" + k).disabled = !p;
-    $("t-r" + k).classList.toggle("opened", wait !== null);
-    $("got-" + k).disabled = !p || p.done || wait === null || wait > 0;
-    $("got-" + k).textContent = wait > 0 ? wait + "s" : "Claim";
-    $("msg-" + k).textContent = p ? "" : "New post coming soon";
-  }
-}
-setInterval(renderPosts, 500);
-for (const k of ["tg", "x"]) {
-  $("open-" + k).onclick = () => {
-    const p = posts[k];
-    if (!p) return;
+const postRows = new Map(); // post id -> its row
+const KIND = {
+  tg: { cls: "b-tg", icon: '<i class="ic brand-tg"><i class="bi tg"></i></i>', title: "React on Telegram" },
+  x: { cls: "b-x", icon: '<i class="ic brand-xx"><i class="bi xx"></i></i>', title: "Check out our new post on X" },
+};
+function postRow(p) {
+  const k = KIND[p.platform];
+  const row = document.createElement("div");
+  row.className = "task trow " + k.cls;
+  row.innerHTML = k.icon + '<div class="info"><strong>' + k.title + '</strong><span></span><b class="reward">+250 PTS</b></div>' +
+    '<div class="act"><button class="gob">Go</button><button class="claimb" disabled>Claim</button></div>';
+  row.querySelector(".gob").onclick = () => {
     openedAt[p.id] ??= Date.now();
     renderPosts();
-    if (k === "tg") tg.openTelegramLink(p.url);
+    if (p.platform === "tg") tg.openTelegramLink(p.url);
     else tg.openLink(p.url);
   };
-  $("got-" + k).onclick = () => { $("got-" + k).disabled = true; call("react", { post: posts[k].id }); };
+  row.querySelector(".claimb").onclick = (e) => { e.target.disabled = true; call("react", { post: p.id }); };
+  return row;
 }
+function renderPosts() {
+  const live = new Set(posts.map((p) => p.id));
+  for (const [id, row] of postRows) if (!live.has(id)) { row.remove(); postRows.delete(id); }
+  posts.forEach((p, i) => {
+    let row = postRows.get(p.id);
+    if (!row) postRows.set(p.id, row = postRow(p));
+    if ($("postlist").children[i] !== row) $("postlist").insertBefore(row, $("postlist").children[i] || null);
+    const wait = openedAt[p.id] ? Math.ceil((openedAt[p.id] + 10000 - Date.now()) / 1000) : null;
+    const hours = Math.ceil((Date.parse(p.expires) - Date.now() - skew) / 3600000);
+    row.querySelector(".info span").textContent = hours > 0 ? "Ends in " + hours + "h" : "Latest post";
+    row.classList.toggle("opened", wait !== null);
+    row.classList.toggle("done", p.done);
+    const claim = row.querySelector(".claimb");
+    claim.disabled = p.done || wait === null || wait > 0;
+    claim.textContent = wait > 0 ? wait + "s" : "Claim";
+  });
+  $("noposts").hidden = posts.length > 0;
+}
+setInterval(renderPosts, 500);
 
 // Rewarded ads: AdsGram tells our server about a full view; the app only refreshes
 const AD_BLOCK = "68432";
