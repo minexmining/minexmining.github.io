@@ -363,6 +363,41 @@
   .atr{color:var(--gold2);font-weight:700;font-size:12px}
   .atb{display:block;text-align:center;padding:9px 0;border-radius:10px;font-weight:600;font-size:13px;background:linear-gradient(135deg,#f0d892,#b8923f);color:#0a1128}
   .atc{background:#46c7a8}.atd{background:rgba(255,255,255,.08);color:var(--muted)}
+  /* compact home */
+  .passline{width:100%;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;border:1px solid rgba(42,171,238,.6);background:linear-gradient(120deg,rgba(42,171,238,.24),rgba(14,26,59,.9));margin-bottom:14px;text-align:left}
+  .passline>.bi{margin:0;flex:none;width:22px;height:22px}
+  .passline div{flex:1;min-width:0}.passline strong{display:block;font-size:12px}
+  .passline div span{font-size:10.5px;color:#a9c8e8}.passline div b{font-weight:600}
+  #mine .ring{zoom:.8}
+  #mine .stats>div{padding:8px}
+  .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;width:100%;margin-top:14px}
+  .pair>.card{margin:0;padding:12px 10px;display:flex;flex-direction:column;align-items:center}
+  .pair .label{font-size:9.5px;white-space:nowrap}
+  .pair .wheelbox{zoom:.56;margin:30px auto auto;flex:none}
+  .pair #spinwon{font-size:10.5px;margin:6px 0 7px}
+  .pair #spin{margin:0;padding:10px 0;font-size:12px}
+  .pair .boost .bx{width:100%;padding:8px;margin:8px 0 0;border-radius:10px;text-align:left}
+  .pair .boost .bh{justify-content:space-between;gap:4px}
+  .pair .boost .bh strong{font-size:12px}.pair .boost .bh b{font-size:12px;color:var(--gold2)}
+  .pair .boost .bx>span{display:block;font-size:9.5px;color:var(--muted);margin:2px 0 6px}
+  .pair .boost .bx em{font-style:normal;color:var(--text);font-weight:600}
+  .pair .boost .bb{grid-template-columns:1fr 1fr;gap:6px;margin:0}
+  .pair .boost .bb button{padding:6px 0;font-size:11px;letter-spacing:0}
+  .pair .boost .bmsg{font-size:10px;margin-top:6px;overflow-wrap:anywhere;user-select:text}
+  @media (max-width:345px){.pair .wheelbox{zoom:.47}}
+  .aw{margin-top:14px;padding:14px}
+  .awtabs{display:flex;gap:6px;margin:10px 0 6px}
+  .awtabs button{flex:1;margin:0;padding:8px 0;font-size:11.5px;letter-spacing:0;background:transparent;border-color:rgba(184,146,63,.4);color:var(--muted)}
+  .awtabs button.on{background:linear-gradient(135deg,#fbeab5,#c9a453);color:#1a1204}
+  .awrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,.07);text-align:left}
+  .awrow>i{font-style:normal;font-size:20px;width:26px;flex:none}
+  .awrow>div{flex:1;min-width:0}.awrow strong{display:block;font-size:13px}.awrow strong b{color:var(--gold2)}
+  .awrow span{display:block;font-size:10.5px;color:var(--muted)}
+  .awrow u{display:block;height:4px;border-radius:4px;background:#1a2750;margin-top:5px;text-decoration:none}
+  .awrow s{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#c9a453,#fbeab5)}
+  .awrow em{font-style:normal;font-size:12px;font-weight:600;color:var(--muted);min-width:54px;text-align:right}
+  .awrow em.awdone{color:var(--mint)}
+  .awrow button{width:auto;margin:0;padding:7px 14px;font-size:12px}
 </style>
 </head>
 <body>
@@ -393,6 +428,11 @@
   <header><div class="brand">MINE<b>X</b></div><div class="chip">MNX · <i class="bi ton"></i>TON</div></header>
 
   <section id="mine" class="active">
+    <div class="passline">
+      <i class="bi tg"></i>
+      <div><strong>Telegram passport</strong><span>Since <b id="p-age">—</b> · <b id="p-years">—</b> years · <b id="p-rank">Member</b></span></div>
+      <span class="pp-badge" id="pbadge">★ <b id="p-premium">—</b></span>
+    </div>
     <div class="label">Your points</div>
     <div class="big"><span class="balance">—</span> <small>PTS</small></div>
 
@@ -430,24 +470,10 @@
       </div>
     </div>
 
-    <div class="card boost">
-      <div class="goal"><span class="label">Daily boosts</span><span class="tag">Up to +700 / day</span></div>
-      <div class="bx" id="bx-name_tag">
-        <div class="bh"><i>🏷️</i><div><strong>Name tag</strong><span>Add <em>⛏️MineX</em> to your Last name</span></div><b>+300</b></div>
-        <div class="bb"><button class="ghost" id="tagcopy">Copy tag</button><button class="bclaim" data-kind="name_tag" disabled>Check &amp; claim</button></div>
-        <div class="muted bmsg"></div>
-      </div>
-      <div class="bx" id="bx-bio_link">
-        <div class="bh"><i>🔗</i><div><strong>Bio link</strong><span>Put your invite link in your bio</span></div><b>+400</b></div>
-        <div class="bb"><button class="ghost" id="biocopy">Copy link</button><button class="bclaim" data-kind="bio_link" disabled>Check &amp; claim</button></div>
-        <div class="muted bmsg"></div>
-      </div>
-      <div class="muted">Keep it on and claim again every day</div>
-    </div>
-
-    <div class="card spincard">
-      <div class="goal"><span class="label">Lucky spin</span><span class="tag">Every 3 hours</span></div>
-      <div class="wheelbox">
+    <div class="pair">
+      <div class="card spincard">
+        <span class="label">Lucky spin</span>
+        <div class="wheelbox">
         <div class="bulbs"></div>
         <div id="wheel">
           <span style="transform:rotate(36deg) translateY(-72px)">20</span>
@@ -458,24 +484,33 @@
         </div>
         <div class="hub">SPIN</div>
       </div>
-      <div class="muted" id="spinwon" style="margin-bottom:10px">Win up to 500 points</div>
-      <button id="spin" disabled>Spin for free</button>
+        <div class="muted" id="spinwon">Every 3 hours</div>
+        <button id="spin" disabled>Spin free</button>
+      </div>
+      <div class="card boost">
+        <span class="label">Daily boosts</span>
+        <div class="bx" id="bx-name_tag">
+          <div class="bh"><strong>🏷️ Name tag</strong><b>+300</b></div>
+          <span><em>⛏️MineX</em> in Last name</span>
+          <div class="bb"><button class="ghost" id="tagcopy">Copy</button><button class="bclaim" data-kind="name_tag" disabled>Claim</button></div>
+          <div class="muted bmsg"></div>
+        </div>
+        <div class="bx" id="bx-bio_link">
+          <div class="bh"><strong>🔗 Bio link</strong><b>+400</b></div>
+          <span>Invite link in bio</span>
+          <div class="bb"><button class="ghost" id="biocopy">Copy</button><button class="bclaim" data-kind="bio_link" disabled>Claim</button></div>
+          <div class="muted bmsg"></div>
+        </div>
+      </div>
     </div>
 
-    <div class="passport">
-      <div class="pp-top">
-        <i class="pp-logo"><i class="bi tg"></i></i>
-        <div><span class="label">Telegram passport</span><strong id="p-rank">Member</strong></div>
-        <span class="pp-badge" id="pbadge">★ <b id="p-premium">—</b></span>
-      </div>
-      <div class="pp-mid">
-        <div><span class="label">Joined about</span><b id="p-age">—</b></div>
-        <div><span class="label">Years on Telegram</span><b id="p-years">—</b></div>
-      </div>
-      <div class="pp-line"><i id="p-fill"></i></div>
-      <div class="pp-scale"><span>2013</span><span id="p-bonus">Estimated from your account ID</span><span>Today</span></div>
-    </div>
     <div class="muted">Points will convert to MNX at token launch</div>
+    <div class="card aw">
+      <div class="goal"><span class="label">🏆 Awards</span><span class="tag">Claim once</span></div>
+      <div class="awtabs"><button data-aw="0" class="on">👥 Friends</button><button data-aw="1">⛏️ Activity</button><button data-aw="2">⭐ Account</button></div>
+      <div id="awlist"><div class="muted">Loading…</div></div>
+      <div class="muted" id="awmsg"></div>
+    </div>
   </section>
 
   <section id="tasks">
@@ -687,7 +722,6 @@ async function call(action, extra = {}) {
     $("p-age").textContent = s.age_year;
     $("p-years").textContent = years < 1 ? "<1" : years + "+";
     $("p-rank").textContent = years >= 8 ? "OG member" : years >= 5 ? "Veteran" : years >= 2 ? "Regular" : "Newcomer";
-    $("p-fill").style.width = Math.min(100, Math.max(6, (years / (nowYear - 2013)) * 100)) + "%";
     $("p-premium").textContent = s.premium ? "Premium" : "Standard";
     $("pbadge").classList.toggle("on", !!s.premium);
     $("xbtn").disabled = !!s.x_username;
@@ -755,13 +789,14 @@ async function call(action, extra = {}) {
     $("checkin").disabled = s.checkin_done;
     $("checkin").textContent = s.checkin_done ? "Claimed ✓" : "Claim";
     renderBoosts();
+    renderAwards();
     if (!spinning) {
       const free = s.spin != null ? Number(s.free_spins || 0) : 0;
       const won = s.spin != null ? s.spin_last ?? s.spin : null;
       spinNext = s.spin_next && !free ? Date.parse(s.spin_next) : 0;
       $("spin").disabled = s.spin != null && !free;
-      $("spin").textContent = free ? "Use friend spin (" + free + ")" : s.spin != null ? "Come back soon" : "Spin for free";
-      $("spinwon").textContent = won != null ? "You won " + won + " points 🎉" : "Win up to 500 points";
+      $("spin").textContent = free ? "Friend spin (" + free + ")" : s.spin != null ? "Come back soon" : "Spin free";
+      $("spinwon").textContent = won != null ? "You won " + won + " 🎉" : "Every 3 hours";
     }
     tick();
     $("msg").textContent = "";
@@ -872,11 +907,11 @@ function tick() {
   if (!loaded) return;
   if (spinNext && !spinning) {
     const wait = Math.ceil((spinNext - Date.now() - skew) / 1000);
-    if (wait > 0) $("spin").textContent = "Next spin in " + new Date(wait * 1000).toISOString().slice(11, 19);
+    if (wait > 0) $("spin").textContent = "Next " + new Date(wait * 1000).toISOString().slice(11, 19);
     else {
       spinNext = 0;
       $("spin").disabled = false;
-      $("spin").textContent = "Spin for free";
+      $("spin").textContent = "Spin free";
     }
   }
   const passed = startedAt && cycleStart ? Math.min(CYCLE, Math.max(0, Date.now() + skew - cycleStart)) : 0;
@@ -1064,7 +1099,7 @@ function renderBoosts() {
     const done = (state?.boosts || []).includes(b.dataset.kind);
     if (boosting) return;
     b.disabled = !loaded || done;
-    b.textContent = done ? "Claimed today ✓" : "Check & claim";
+    b.textContent = done ? "Claimed ✓" : "Claim";
     if (done) b.closest(".bx").querySelector(".bmsg").textContent = "";
   });
 }
@@ -1097,6 +1132,37 @@ async function copyText(button, text) {
 $("tagcopy").onclick = () => copyText($("tagcopy"), "⛏️MineX");
 // without https:// the link fits Telegram's 70-character bio
 $("biocopy").onclick = () => { if (link) copyText($("biocopy"), link.replace("https://", "")); };
+
+// Awards: the server counts the progress and pays each one only once
+const AWARDS = [
+  [["friends5", "🤝", "Connector", "5 qualified friends"], ["friends15", "📣", "Recruiter", "15 qualified friends"], ["friends35", "👑", "Community Leader", "35 qualified friends"]],
+  [["checkin10", "📅", "Daily Habit", "Check in 10 days"], ["tasks20", "✅", "Task Starter", "Complete 20 tasks"], ["tasks100", "🏅", "Task Pro", "Complete 100 tasks"],
+   ["name7", "🏷️", "Loyal Name", "Name tag for 7 days"], ["link7", "🔗", "Loyal Link", "Bio link for 7 days"], ["spin30", "🎡", "Lucky Spinner", "Spin 30 times"], ["mine30", "⛏️", "Hard Miner", "Claim mining 30 times"]],
+  [["premium", "💎", "Premium Member", "Telegram Premium account"], ["veteran", "🕰️", "Veteran", "Account 10+ years (estimated)"]],
+];
+let awTab = 0;
+function renderAwards() {
+  if (!state?.awards) return;
+  $("awlist").innerHTML = AWARDS[awTab].map(([id, icon, name, info]) => {
+    const a = state.awards[id];
+    if (!a) return "";
+    const have = id === "premium" && state.premium ? 1 : a.have;
+    const right = a.claimed ? '<em class="awdone">✓ Done</em>' : have >= a.need ? `<button class="awclaim" data-id="${id}">Claim</button>` : `<em>${have}/${a.need}</em>`;
+    return `<div class="awrow"><i>${icon}</i><div><strong>${name} <b>+${a.prize.toLocaleString("en-US")}</b></strong><span>${info}</span><u><s style="width:${Math.min(100, have * 100 / a.need)}%"></s></u></div>${right}</div>`;
+  }).join("");
+}
+document.querySelectorAll(".awtabs button").forEach((b) => b.onclick = () => {
+  awTab = Number(b.dataset.aw);
+  document.querySelectorAll(".awtabs button").forEach((x) => x.classList.toggle("on", x === b));
+  renderAwards();
+});
+$("awlist").onclick = async (e) => {
+  const button = e.target.closest(".awclaim");
+  if (!button) return;
+  button.disabled = true;
+  tg.HapticFeedback?.notificationOccurred("success");
+  await call("award", { award: button.dataset.id });
+};
 
 let followed = false;
 $("xopen").onclick = () => $("t-x").classList.toggle("expand");
