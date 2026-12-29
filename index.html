@@ -352,6 +352,11 @@
   .bmsg{margin-top:8px}.bmsg:empty{display:none}
   #adtask{width:100%}
   adsgram-task.adtask{display:block;width:100%;color:var(--text);background:rgba(14,26,59,.9);border:1px solid rgba(184,146,63,.45);border-radius:16px;padding:12px;--adsgram-task-font-size:13px;--adsgram-task-icon-size:42px;--adsgram-task-button-width:76px;--adsgram-task-icon-border-radius:12px}
+  .adtaskdone{display:flex;align-items:center;gap:12px;background:rgba(14,26,59,.9);border:1px solid rgba(70,199,168,.5);border-radius:16px;padding:14px;text-align:left}
+  .adtaskdone[hidden],adsgram-task.adtask[hidden]{display:none}
+  .adtaskdone i{width:42px;height:42px;border-radius:50%;background:#46c7a8;color:#0a1128;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+  .adtaskdone div{flex:1;min-width:0}.adtaskdone strong{display:block;font-size:13px}.adtaskdone span{font-size:11px;color:var(--muted)}
+  .adtaskdone b{color:#46c7a8}
   .atr{color:var(--gold2);font-weight:700;font-size:12px}
   .atb{display:block;text-align:center;padding:9px 0;border-radius:10px;font-weight:600;font-size:13px;background:linear-gradient(135deg,#f0d892,#b8923f);color:#0a1128}
   .atc{background:#46c7a8}.atd{background:rgba(255,255,255,.08);color:var(--muted)}
@@ -491,6 +496,7 @@
         <div slot="claim" class="atb atc">Claim</div>
         <div slot="done" class="atb atd">Done ✓</div>
       </adsgram-task>
+      <div class="adtaskdone" id="adtaskdone" hidden><i>✓</i><div><strong>Sponsored task completed</strong><span>Reopen the app later for a new one</span></div><b>+250</b></div>
       <div class="muted" id="adtaskmsg"></div>
     </div>
     <div class="label sec">Bonuses</div>
@@ -1000,6 +1006,9 @@ function renderAdTask() {
 }
 for (const name of ["onBannerNotFound", "onError", "onTooLongSession"]) adTask.addEventListener(name, () => { adTaskGone = true; renderAdTask(); });
 adTask.addEventListener("reward", async () => {
+  // AdsGram's card goes back to a grey placeholder after a task, so show our own tick instead
+  adTask.hidden = true;
+  $("adtaskdone").hidden = false;
   const before = Number(state?.ad_tasks_today || 0);
   $("adtaskmsg").textContent = "Adding your points…";
   for (let i = 0; i < 5 && Number(state?.ad_tasks_today || 0) <= before; i++) {
