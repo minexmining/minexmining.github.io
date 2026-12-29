@@ -110,7 +110,7 @@
   .days .done b{color:var(--mint)}
   .days .done u{color:#041b17;background:radial-gradient(circle at 35% 30%,#9ff0da,#46c7a8 60%,#23907a)}
   .days .done u:before{content:"✓"}
-  #start:not(:disabled),#claim:not(:disabled),#enter:not(:disabled){background:linear-gradient(135deg,#1f8d77,#52d3b3 50%,#23907a);border-color:var(--mint);color:#041b17}
+  #claim:not(:disabled),#enter:not(:disabled){background:linear-gradient(135deg,#1f8d77,#52d3b3 50%,#23907a);border-color:var(--mint);color:#041b17}
   .progress .bar{height:4px;border-radius:4px;background:var(--line);margin-top:12px;overflow:hidden}
   .progress .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b8923f,var(--mint));transition:width .5s}
   .task{text-align:left}
@@ -398,6 +398,8 @@
   .awrow em{font-style:normal;font-size:12px;font-weight:600;color:var(--muted);min-width:54px;text-align:right}
   .awrow em.awdone{color:var(--mint)}
   .awrow button{width:auto;margin:0;padding:7px 14px;font-size:12px}
+  /* the mining button is gold like the others; dimmed while the storage is filling */
+  #start:disabled{background:linear-gradient(135deg,#8f6c28,#d1ad5c 50%,#97732d);border-color:var(--gold);color:#0a1330;opacity:.6}
 </style>
 </head>
 <body>
@@ -1135,10 +1137,11 @@ $("biocopy").onclick = () => { if (link) copyText($("biocopy"), link.replace("ht
 
 // Awards: the server counts the progress and pays each one only once
 const AWARDS = [
-  [["friends5", "🤝", "Connector", "5 qualified friends"], ["friends15", "📣", "Recruiter", "15 qualified friends"], ["friends35", "👑", "Community Leader", "35 qualified friends"]],
+  [["friends5", "🤝", "Connector", "5 qualified friends"], ["friends15", "📣", "Recruiter", "15 qualified friends"], ["friends35", "👑", "Community Leader", "35 qualified friends"], ["friends50", "💎", "MineX Legend", "50 qualified friends"]],
   [["checkin10", "📅", "Daily Habit", "Check in 10 days"], ["tasks20", "✅", "Task Starter", "Complete 20 tasks"], ["tasks100", "🏅", "Task Pro", "Complete 100 tasks"],
    ["name7", "🏷️", "Loyal Name", "Name tag for 7 days"], ["link7", "🔗", "Loyal Link", "Bio link for 7 days"], ["spin30", "🎡", "Lucky Spinner", "Spin 30 times"], ["mine30", "⛏️", "Hard Miner", "Claim mining 30 times"]],
-  [["premium", "💎", "Premium Member", "Telegram Premium account"], ["veteran", "🕰️", "Veteran", "Account 10+ years (estimated)"]],
+  [["premium", "💎", "Premium Member", "Telegram Premium account"], ["veteran", "🕰️", "Veteran", "Account 10+ years (estimated)"],
+   ["old5", "⏳", "Old Timer", "Account 5+ years (estimated)"], ["rare", "🔤", "Rare Username", "5 characters or fewer, or collectible"], ["loyal30", "📣", "Loyal Member", "In our channel for 30 days"]],
 ];
 let awTab = 0;
 function renderAwards() {
@@ -1147,9 +1150,10 @@ function renderAwards() {
     const a = state.awards[id];
     if (!a) return "";
     const have = id === "premium" && state.premium ? 1 : a.have;
-    const right = a.claimed ? '<em class="awdone">✓ Done</em>' : have >= a.need ? `<button class="awclaim" data-id="${id}">Claim</button>` : `<em>${have}/${a.need}</em>`;
+    const right = a.claimed ? '<em class="awdone">✓ Done</em>' : have >= a.need || id === "rare" ? `<button class="awclaim" data-id="${id}">${id === "rare" ? "Check" : "Claim"}</button>` : `<em>${have}/${a.need}</em>`;
     return `<div class="awrow"><i>${icon}</i><div><strong>${name} <b>+${a.prize.toLocaleString("en-US")}</b></strong><span>${info}</span><u><s style="width:${Math.min(100, have * 100 / a.need)}%"></s></u></div>${right}</div>`;
   }).join("");
+  $("awmsg").textContent = state.award_error || "";
 }
 document.querySelectorAll(".awtabs button").forEach((b) => b.onclick = () => {
   awTab = Number(b.dataset.aw);
