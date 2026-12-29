@@ -350,6 +350,11 @@
   .bb button{width:100%;margin:0;padding:9px 0;font-size:12px}
   .boost button.ghost{background:transparent;border:1px solid rgba(184,146,63,.5);color:var(--gold2);box-shadow:none}
   .bmsg{margin-top:8px}.bmsg:empty{display:none}
+  #adtask{width:100%}
+  adsgram-task.adtask{display:block;width:100%;color:var(--text);background:rgba(14,26,59,.9);border:1px solid rgba(184,146,63,.45);border-radius:16px;padding:12px;--adsgram-task-font-size:13px;--adsgram-task-icon-size:42px;--adsgram-task-button-width:76px;--adsgram-task-icon-border-radius:12px}
+  .atr{color:var(--gold2);font-weight:700;font-size:12px}
+  .atb{display:block;text-align:center;padding:9px 0;border-radius:10px;font-weight:600;font-size:13px;background:linear-gradient(135deg,#f0d892,#b8923f);color:#0a1128}
+  .atc{background:#46c7a8}.atd{background:rgba(255,255,255,.08);color:var(--muted)}
 </style>
 </head>
 <body>
@@ -478,6 +483,16 @@
     <div class="list" id="postlist">
     </div>
     <div class="muted" id="noposts">New post coming soon</div>
+    <div id="adtask" hidden>
+      <div class="label sec">Sponsored · <span id="adtaskcount">0/5 today</span></div>
+      <adsgram-task class="adtask" data-block-id="task-68798">
+        <span slot="reward" class="atr">+250 PTS</span>
+        <div slot="button" class="atb">Go</div>
+        <div slot="claim" class="atb atc">Claim</div>
+        <div slot="done" class="atb atd">Done ✓</div>
+      </adsgram-task>
+      <div class="muted" id="adtaskmsg"></div>
+    </div>
     <div class="label sec">Bonuses</div>
     <div class="list">
       <div class="task trow b-ton" id="t-wallet">
@@ -975,6 +990,25 @@ setInterval(renderPosts, 500);
 
 // Rewarded ads: AdsGram tells our server about a full view; the app only refreshes
 const AD_BLOCK = "68432";
+// Sponsored task from AdsGram; points are added by the Task block's Reward URL, not by this page
+const adTask = document.querySelector("adsgram-task");
+let adTaskGone = false;
+function renderAdTask() {
+  const n = Number(state?.ad_tasks_today || 0);
+  $("adtaskcount").textContent = n + "/5 today";
+  $("adtask").hidden = adTaskGone || !loaded || n >= 5 || !window.Adsgram || !customElements.get("adsgram-task");
+}
+for (const name of ["onBannerNotFound", "onError", "onTooLongSession"]) adTask.addEventListener(name, () => { adTaskGone = true; renderAdTask(); });
+adTask.addEventListener("reward", async () => {
+  const before = Number(state?.ad_tasks_today || 0);
+  $("adtaskmsg").textContent = "Adding your points…";
+  for (let i = 0; i < 5 && Number(state?.ad_tasks_today || 0) <= before; i++) {
+    await new Promise((done) => setTimeout(done, 2000));
+    await call("me");
+  }
+  $("adtaskmsg").textContent = Number(state?.ad_tasks_today || 0) > before ? "+250 points added ✓" : "Points are on the way, check again soon";
+});
+setInterval(renderAdTask, 500);
 let ads = null;
 let adBusy = false;
 function renderAds() {
