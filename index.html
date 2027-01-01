@@ -400,6 +400,21 @@
   .awrow button{width:auto;margin:0;padding:7px 14px;font-size:12px}
   /* the mining button is gold like the others; dimmed while the storage is filling */
   #start:disabled{background:linear-gradient(135deg,#8f6c28,#d1ad5c 50%,#97732d);border-color:var(--gold);color:#0a1330;opacity:.6}
+#rush{min-width:0;max-width:100%;overflow:hidden;border:1px solid rgba(226,188,96,.7);border-radius:20px;padding:14px;margin:0 0 14px;background:linear-gradient(160deg,rgba(226,188,96,.16),rgba(20,32,72,.9))}
+.rhead,.rrow,.rmine{display:flex;align-items:center;gap:10px}
+.rhead{justify-content:space-between}
+.rhead b{color:#f3d684;font-size:15px}
+.rtime{font-size:12px;font-weight:700;color:#6fd3c0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rsub{font-size:11.5px;color:#9fabd0;margin:5px 0 6px}
+.rrow{padding:7px 10px;border-radius:11px;margin-top:5px;background:rgba(255,255,255,.05);font-size:13px}
+.rrow.me{background:rgba(111,211,192,.16)}
+.rpl{width:14px;color:#e2bc60}
+.rname{flex:1 1 0;width:0;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#friends.active>#rush:not([hidden]){width:100%;box-sizing:border-box}
+.rn{color:#9fabd0;white-space:nowrap}
+.rpz{width:58px;text-align:right;color:#f3d684}
+.rmine{justify-content:space-between;margin-top:10px;padding:9px 10px;border-radius:11px;border:1px solid rgba(111,211,192,.5);font-size:13px}
+.rmine span{color:#6fd3c0}
 </style>
 </head>
 <body>
@@ -596,6 +611,7 @@
   </section>
 
   <section id="friends">
+    <div id="rush" hidden></div>
     <div class="card spincard">
       <div class="goal"><span class="label">Your crew</span><span class="tag">Up to 20 speed boosts</span></div>
       <h2 style="margin-top:14px">Invite friends</h2>
@@ -792,6 +808,7 @@ async function call(action, extra = {}) {
     $("checkin").textContent = s.checkin_done ? "Claimed ✓" : "Claim";
     renderBoosts();
     renderAwards();
+    renderRush();
     if (!spinning) {
       const free = s.spin != null ? Number(s.free_spins || 0) : 0;
       const won = s.spin != null ? s.spin_last ?? s.spin : null;
@@ -888,6 +905,43 @@ setInterval(() => {
   const two = (n) => String(n).padStart(2, "0");
   $("lends").textContent = Math.floor(t / 86400) + "d " + two(Math.floor(t / 3600) % 24) + ":" + two(Math.floor(t / 60) % 60) + ":" + two(t % 60);
 }, 500);
+
+function renderRush() {
+  const r = state.rush, box = $("rush");
+  box.hidden = !r;
+  if (!r) return;
+  const el = (tag, cls, text) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  };
+  const head = el("div", "rhead");
+  const time = el("span", "rtime");
+  time.id = "rtime";
+  head.append(el("b", "", "\u{1F386} New Year Invite Rush"), time);
+  box.replaceChildren(head, el("div", "rsub", "Invite during the event \u00b7 Top 5 win \u00b7 " + r.need + "+ qualified friends"));
+  r.prizes.forEach((prize, i) => {
+    const p = r.top[i], row = el("div", "rrow" + (p && p.me ? " me" : ""));
+    row.append(el("b", "rpl", i + 1), el("span", "rname", p ? p.name : "Open spot"), el("span", "rn", p ? p.n + (p.n === 1 ? " friend" : " friends") : ""),
+      el("b", "rpz", "+" + prize.toLocaleString("en-US")));
+    box.append(row);
+  });
+  const mine = el("div", "rmine");
+  const left = r.need - r.mine;
+  mine.append(el("b", "", "You: " + r.mine + " qualified"),
+    el("span", "", r.over ? "Event ended" : left > 0 ? left + " more to enter" : "You are in \u2713"));
+  box.append(mine, el("div", "rsub", "Qualified = wallet connected + 4 tasks"));
+  tickRush();
+}
+function tickRush() {
+  const r = state && state.rush, out = $("rtime");
+  if (!r || !out) return;
+  const t = Math.max(0, Math.floor((Date.parse(r.ends_at) - Date.now() - skew) / 1000));
+  const two = (n) => String(n).padStart(2, "0");
+  out.textContent = r.over || !t ? "Ended" : Math.floor(t / 86400) + "d " + two(Math.floor(t / 3600) % 24) + ":" + two(Math.floor(t / 60) % 60) + ":" + two(t % 60);
+}
+setInterval(tickRush, 500);
 
 $("start").onclick = () => {
   tg.HapticFeedback?.impactOccurred("medium");
